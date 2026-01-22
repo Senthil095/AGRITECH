@@ -1,0 +1,79 @@
+{
+  "fertilizers": [
+    {
+      "id": "F1",
+      "name": "Farm Yard Manure (FYM)",
+      "type": "organic",
+      "NPK_composition": {"N": 0.5, "P": 0.2, "K": 0.5},
+      "price_per_kg": 2.5,
+      "application_rate": "2-3 tons/acre",
+      "environmental_impact": "low",
+      "effectiveness": "medium",
+      "best_for_stages": ["all"],
+      "crops": ["rice", "tomato", "maize", "cotton", "potato"]
+    },
+    {
+      "id": "F2",
+      "name": "Vermicompost",
+      "type": "organic",
+      "NPK_composition": {"N": 1.5, "P": 0.7, "K": 1.2},
+      "price_per_kg": 8.0,
+      "application_rate": "1-1.5 tons/acre",
+      "environmental_impact": "very_low",
+      "effectiveness": "high",
+      "best_for_stages": ["vegetative", "flowering"],
+      "crops": ["tomato", "potato"]
+    },
+    {
+      "id": "F3",
+      "name": "Urea",
+      "type": "chemical",
+      "NPK_composition": {"N": 46, "P": 0, "K": 0},
+      "price_per_kg": 12.0,
+      "application_rate": "50-100 kg/acre",
+      "environmental_impact": "high",
+      "effectiveness": "very_high",
+      "best_for_stages": ["vegetative", "tillering"],
+      "crops": ["rice", "maize", "cotton"],
+      "warning": "Overuse can cause soil acidification"
+    },
+    {
+      "id": "F4",
+      "name": "DAP (Di-Ammonium Phosphate)",
+      "type": "chemical",
+      "NPK_composition": {"N": 18, "P": 46, "K": 0},
+      "price_per_kg": 35.0,
+      "application_rate": "50-80 kg/acre",
+      "environmental_impact": "medium",
+      "effectiveness": "very_high",
+      "best_for_stages": ["early_growth", "root_development"],
+      "crops": ["all"],
+      "warning": "Use with organic matter to reduce phosphorus fixation"
+    },
+    {
+      "id": "F5",
+      "name": "Muriate of Potash (MOP)",
+      "type": "chemical",
+      "NPK_composition": {"N": 0, "P": 0, "K": 60},
+      "price_per_kg": 25.0,
+      "application_rate": "30-50 kg/acre",
+      "environmental_impact": "medium",
+      "effectiveness": "very_high",
+      "best_for_stages": ["flowering", "fruiting"],
+      "crops": ["tomato", "potato", "cotton"]
+    },
+    {
+      "id": "F6",
+      "name": "Neem Cake",
+      "type": "organic",
+      "NPK_composition": {"N": 4, "P": 1, "K": 2},
+      "price_per_kg": 15.0,
+      "application_rate": "200-300 kg/acre",
+      "environmental_impact": "low",
+      "effectiveness": "medium",
+      "best_for_stages": ["all"],
+      "crops": ["all"],
+      "additional_benefits": "Acts as natural pesticide"
+    }
+  ]
+}

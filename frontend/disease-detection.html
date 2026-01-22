@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <title>Disease Detection - AgriTech AI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto&display=swap"
+    rel="stylesheet">
+</head>
+
+<body>
+  <div class="app-layout">
+    <!-- LEFT SIDEBAR NAVIGATION -->
+    <nav class="sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo">
+          <span>🌱</span>
+          <h2>AgriTech AI</h2>
+        </div>
+        <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">☰</button>
+      </div>
+      <ul class="nav-menu" id="navMenu">
+        <li><a href="index.html"><span class="nav-icon">🏠</span> <span data-translate="home">Home</span></a></li>
+        <li><a href="disease-detection.html" class="active"><span class="nav-icon">📷</span> <span
+              data-translate="diseaseDetection">Disease Detection</span></a></li>
+        <li><a href="fertilizer.html"><span class="nav-icon">🌱</span> <span
+              data-translate="fertilizerRecommendation">Fertilizer Recommendation</span></a></li>
+      </ul>
+
+      <!-- Language Dropdown -->
+      <div class="language-section">
+        <div class="language-dropdown" id="languageDropdown">
+          <button class="language-dropdown-btn" onclick="toggleLanguageDropdown()">
+            <span class="lang-icon">🌐</span>
+            <span class="lang-text" id="currentLangDisplay">English</span>
+            <span class="lang-arrow">▼</span>
+          </button>
+          <div class="language-dropdown-menu">
+            <div class="lang-option" data-lang="en" onclick="selectLanguage('en')">
+              <span class="lang-flag">🇬🇧</span>
+              <span class="lang-name">English</span>
+            </div>
+            <div class="lang-option" data-lang="hi" onclick="selectLanguage('hi')">
+              <span class="lang-flag">🇮🇳</span>
+              <span class="lang-name">हिंदी</span>
+            </div>
+            <div class="lang-option" data-lang="ta" onclick="selectLanguage('ta')">
+              <span class="lang-flag">🇮🇳</span>
+              <span class="lang-name">தமிழ்</span>
+            </div>
+            <div class="lang-option" data-lang="te" onclick="selectLanguage('te')">
+              <span class="lang-flag">🇮🇳</span>
+              <span class="lang-name">తెలుగు</span>
+            </div>
+            <div class="lang-option" data-lang="kn" onclick="selectLanguage('kn')">
+              <span class="lang-flag">🇮🇳</span>
+              <span class="lang-name">ಕನ್ನಡ</span>
+            </div>
+            <div class="lang-option" data-lang="ml" onclick="selectLanguage('ml')">
+              <span class="lang-flag">🇮🇳</span>
+              <span class="lang-name">മലയാളം</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </nav>
+
+    <!-- MAIN CONTENT AREA -->
+    <div class="main-area">
+      <!-- HEADER -->
+      <header class="header">
+        <div class="header-content">
+          <h1>📷 <span data-translate="diseaseDetection">Disease Detection</span></h1>
+          <p class="tagline" data-translate="uploadTagline">Upload a plant leaf image to detect diseases</p>
+        </div>
+      </header>
+
+      <!-- PAGE CONTENT -->
+      <div class="page-content">
+        <!-- Disease Detection Card -->
+        <div class="card">
+          <h2 data-translate="uploadPlantImage">Upload Plant Image</h2>
+
+          <!-- Upload -->
+          <div class="image-upload-area">
+            <p data-translate="selectPlantLeaf">Select a plant leaf image</p>
+            <button id="browseBtn" class="btn btn-secondary" data-translate="browseImage">Browse Image</button>
+            <input type="file" id="imageUpload" accept="image/*" hidden />
+          </div>
+
+          <!-- Preview -->
+          <div id="imagePreview" class="image-preview">
+            <button class="btn-remove" onclick="removeImage()">×</button>
+            <img id="previewImg" />
+          </div>
+
+          <button id="detectBtn" class="btn btn-primary" onclick="detectDisease()" disabled
+            data-translate="detectDisease">
+            🔍 Detect Disease
+          </button>
+
+          <!-- Result -->
+          <div id="diseaseResult" class="result-box" style="display:none;">
+            <div class="disease-info">
+              <span id="detectedDisease" class="disease-name"></span>
+              <span id="diseaseConfidence" class="confidence"></span>
+            </div>
+          </div>
+
+          <div id="pesticideResults"></div>
+        </div>
+
+        <!-- AI Recommendations Card -->
+        <div id="aiRecommendations"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Loading Modal -->
+  <div id="loadingModal" class="modal">
+    <div class="modal-content">
+      <div class="loader"></div>
+      <p id="loadingMessage" data-translate="processing">Processing…</p>
+    </div>
+  </div>
+
+  <!-- Language Scripts -->
+  <script src="translations.js"></script>
+  <script src="language-utils.js"></script>
+  <script src="disease-detection.js"></script>
+
+  <!-- Floating AI Chat Button -->
+  <button class="ai-chat-button" onclick="openChatbot()" title="Chat with AI Assistant">
+    <span class="chat-icon">💬</span>
+  </button>
+
+  <!-- Chatbot Modal -->
+  <div class="chatbot-modal" id="chatbotModal" onclick="closeChatbotOnBackdrop(event)">
+    <div class="chatbot-container">
+      <div class="chatbot-header">
+        <h3>🤖 AI Assistant</h3>
+        <button class="chatbot-close" onclick="closeChatbot()">×</button>
+      </div>
+      <iframe class="chatbot-iframe" id="chatbotIframe" src="" title="AI Chatbot">
+      </iframe>
+    </div>
+  </div>
+
+  <script>
+    const CHATBOT_URL = 'https://chatai2-lingua-chat-groq.vercel.app';
+
+    function openChatbot() {
+      const modal = document.getElementById('chatbotModal');
+      const iframe = document.getElementById('chatbotIframe');
+      iframe.src = CHATBOT_URL;
+      modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeChatbot() {
+      const modal = document.getElementById('chatbotModal');
+      const iframe = document.getElementById('chatbotIframe');
+      modal.classList.remove('active');
+      document.body.style.overflow = '';
+      // Clear iframe to stop any ongoing processes
+      setTimeout(() => { iframe.src = ''; }, 300);
+    }
+
+    function closeChatbotOnBackdrop(event) {
+      if (event.target.id === 'chatbotModal') {
+        closeChatbot();
+      }
+    }
+
+    // Close on Escape key
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') {
+        closeChatbot();
+      }
+    });
+  </script>
+</body>
+
+</html>

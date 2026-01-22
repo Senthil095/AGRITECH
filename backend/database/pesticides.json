@@ -1,0 +1,75 @@
+{
+  "pesticides": [
+    {
+      "id": "P1",
+      "name": "Neem Oil",
+      "type": "organic",
+      "target_diseases": ["early_blight", "late_blight", "powdery_mildew"],
+      "price_per_liter": 200,
+      "dosage": "2-3 ml per liter of water",
+      "frequency": "Every 7-10 days",
+      "environmental_impact": "very_low",
+      "effectiveness": "medium",
+      "safety_interval": "1 day",
+      "harm_to_beneficials": "low",
+      "crops": ["tomato", "potato", "rice"]
+    },
+    {
+      "id": "P2",
+      "name": "Garlic-Chili Extract",
+      "type": "organic",
+      "target_diseases": ["aphids", "mites", "bacterial_spot"],
+      "price_per_liter": 50,
+      "dosage": "10% solution spray",
+      "frequency": "Weekly",
+      "environmental_impact": "very_low",
+      "effectiveness": "low",
+      "safety_interval": "0 days",
+      "harm_to_beneficials": "very_low",
+      "crops": ["all"]
+    },
+    {
+      "id": "P3",
+      "name": "Copper Oxychloride",
+      "type": "chemical",
+      "target_diseases": ["bacterial_blight", "leaf_spot", "blight"],
+      "price_per_kg": 300,
+      "dosage": "2-3 g per liter of water",
+      "frequency": "Every 10-15 days",
+      "environmental_impact": "medium",
+      "effectiveness": "high",
+      "safety_interval": "7 days",
+      "harm_to_beneficials": "medium",
+      "warning": "Copper accumulates in soil"
+    },
+    {
+      "id": "P4",
+      "name": "Chlorpyrifos",
+      "type": "chemical",
+      "target_diseases": ["borers", "caterpillars", "soil_pests"],
+      "price_per_liter": 500,
+      "dosage": "1-2 ml per liter of water",
+      "frequency": "As needed",
+      "environmental_impact": "very_high",
+      "effectiveness": "very_high",
+      "safety_interval": "15 days",
+      "harm_to_beneficials": "high",
+      "warning": "Highly toxic to bees and aquatic life. Use only as last resort."
+    },
+    {
+      "id": "P5",
+      "name": "Trichoderma Viride",
+      "type": "bio_fungicide",
+      "target_diseases": ["root_rot", "wilt", "damping_off"],
+      "price_per_kg": 400,
+      "dosage": "5-10 g per kg seed treatment",
+      "frequency": "Seed treatment + soil application",
+      "environmental_impact": "very_low",
+      "effectiveness": "high",
+      "safety_interval": "0 days",
+      "harm_to_beneficials": "very_low",
+      "crops": ["all"],
+      "additional_benefits": "Improves soil health"
+    }
+  ]
+}

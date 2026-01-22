@@ -1,0 +1,69 @@
+{
+  "diseases": [
+    {
+      "id": "D1",
+      "name": "Late Blight",
+      "scientific_name": "Phytophthora infestans",
+      "crops": ["tomato", "potato"],
+      "symptoms": "Water-soaked lesions on leaves, white fungal growth, rapid spreading",
+      "conditions": "Cool, humid weather",
+      "severity_levels": {
+        "low": "Less than 10% leaves affected",
+        "medium": "10-30% leaves affected",
+        "high": "More than 30% leaves affected"
+      }
+    },
+    {
+      "id": "D2",
+      "name": "Early Blight",
+      "scientific_name": "Alternaria solani",
+      "crops": ["tomato", "potato"],
+      "symptoms": "Concentric rings on leaves, yellow halos",
+      "conditions": "Warm, humid weather",
+      "severity_levels": {
+        "low": "Few spots on lower leaves",
+        "medium": "Multiple leaves affected",
+        "high": "Defoliation occurring"
+      }
+    },
+    {
+      "id": "D3",
+      "name": "Rice Blast",
+      "scientific_name": "Magnaporthe oryzae",
+      "crops": ["rice"],
+      "symptoms": "Diamond-shaped lesions with gray centers",
+      "conditions": "High humidity, moderate temperatures",
+      "severity_levels": {
+        "low": "Few lesions on leaves",
+        "medium": "Multiple lesions, some nodes affected",
+        "high": "Panicle infection, yield loss"
+      }
+    },
+    {
+      "id": "D4",
+      "name": "Bacterial Blight",
+      "scientific_name": "Xanthomonas oryzae",
+      "crops": ["rice", "cotton"],
+      "symptoms": "Yellow stripes on leaves, oozing bacterial exudate",
+      "conditions": "Warm, rainy weather",
+      "severity_levels": {
+        "low": "Leaf tip burning",
+        "medium": "Multiple leaves affected",
+        "high": "Complete leaf drying"
+      }
+    },
+    {
+      "id": "D5",
+      "name": "Maize Rust",
+      "scientific_name": "Puccinia sorghi",
+      "crops": ["maize"],
+      "symptoms": "Rust-colored pustules on leaves",
+      "conditions": "Cool nights, warm days with dew",
+      "severity_levels": {
+        "low": "Few pustules on lower leaves",
+        "medium": "Multiple leaves affected",
+        "high": "Premature leaf death"
+      }
+    }
+  ]
+}

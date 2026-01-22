@@ -1,0 +1,54 @@
+{
+  "crops": {
+    "rice": {
+      "growth_stages": ["seedling", "tillering", "panicle_initiation", "flowering", "milking"],
+      "nutrient_requirements": {
+        "N": {"min": 80, "max": 120, "unit": "kg/acre"},
+        "P": {"min": 30, "max": 50, "unit": "kg/acre"},
+        "K": {"min": 30, "max": 60, "unit": "kg/acre"}
+      },
+      "common_diseases": ["rice_blast", "brown_spot", "bacterial_blight"],
+      "soil_preference": ["clay", "loamy"]
+    },
+    "tomato": {
+      "growth_stages": ["seedling", "vegetative", "flowering", "fruiting", "ripening"],
+      "nutrient_requirements": {
+        "N": {"min": 60, "max": 100, "unit": "kg/acre"},
+        "P": {"min": 40, "max": 70, "unit": "kg/acre"},
+        "K": {"min": 80, "max": 120, "unit": "kg/acre"}
+      },
+      "common_diseases": ["early_blight", "late_blight", "bacterial_spot", "leaf_mold"],
+      "soil_preference": ["loamy", "sandy_loam"]
+    },
+    "maize": {
+      "growth_stages": ["emergence", "vegetative", "tasseling", "silking", "dough"],
+      "nutrient_requirements": {
+        "N": {"min": 100, "max": 150, "unit": "kg/acre"},
+        "P": {"min": 35, "max": 60, "unit": "kg/acre"},
+        "K": {"min": 40, "max": 80, "unit": "kg/acre"}
+      },
+      "common_diseases": ["maize_rust", "northern_leaf_blight", "gray_leaf_spot"],
+      "soil_preference": ["loamy", "well_drained"]
+    },
+    "cotton": {
+      "growth_stages": ["seedling", "square_formation", "flowering", "boll_development", "maturation"],
+      "nutrient_requirements": {
+        "N": {"min": 50, "max": 90, "unit": "kg/acre"},
+        "P": {"min": 25, "max": 45, "unit": "kg/acre"},
+        "K": {"min": 50, "max": 80, "unit": "kg/acre"}
+      },
+      "common_diseases": ["boll_rot", "verticillium_wilt", "bacterial_blight"],
+      "soil_preference": ["clay_loam", "black_cotton"]
+    },
+    "potato": {
+      "growth_stages": ["sprouting", "vegetative", "tuber_initiation", "bulking", "maturation"],
+      "nutrient_requirements": {
+        "N": {"min": 70, "max": 110, "unit": "kg/acre"},
+        "P": {"min": 40, "max": 65, "unit": "kg/acre"},
+        "K": {"min": 100, "max": 150, "unit": "kg/acre"}
+      },
+      "common_diseases": ["late_blight", "early_blight", "common_scab", "black_leg"],
+      "soil_preference": ["sandy_loam", "loamy"]
+    }
+  }
+}
