@@ -56,3 +56,12 @@ node_modules/
 # Trained ML models (optional but recommended)
 *.h5
 *.keras
+
+# Vector DB
+backend/vectordb_store/
+*.log
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini

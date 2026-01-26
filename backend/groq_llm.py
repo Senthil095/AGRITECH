@@ -4,6 +4,17 @@ Groq LLM Integration for AI-powered agricultural recommendations.
 
 import os
 from groq import Groq
+from vector_db_service import VectorDBService
+
+# Initialize Groq client
+GROQ_API_KEY = os.getenv("GROQ_API_KEY",)
+
+# Initialize Vector DB
+try:
+    vdb_service = VectorDBService()
+except Exception as e:
+    print(f"Warning: Vector DB could not be initialized: {e}")
+    vdb_service = None
 from data_enrichment import (
     create_pesticide_comparison_table,
     create_fertilizer_comparison_table,
@@ -12,7 +23,7 @@ from data_enrichment import (
 )
 
 # Initialize Groq client
-GROQ_API_KEY = os.getenv("GROQ_API_KEY")
+GROQ_API_KEY = os.getenv("GROQ_API_KEY",)
 
 
 # ============================================
@@ -28,8 +39,26 @@ def get_ai_recommendations(disease_name: str, confidence: float, pesticides_data
     try:
         client = Groq(api_key=GROQ_API_KEY)
         clean_disease = disease_name.replace("___", " - ").replace("_", " ")
+
+        # vector DB Search
+        context_text = ""
+        if vdb_service:
+            try:
+                search_results = vdb_service.search(f"{clean_disease} treatment fungicide", n_results=3)
+                if search_results and search_results['documents']:
+                    docs = search_results['documents'][0]
+                    context_text = "\nSOURCE DATA (Use these verified details if relevant):\n" + "\n".join([f"- {d}" for d in docs])
+            except Exception as e:
+                print(f"Vector search failed: {e}")
         
         prompt = f"""You are an expert agricultural advisor helping Indian farmers.
+
+**Detected Disease:** {clean_disease}
+**Confidence:** {confidence * 100:.1f}%
+
+{context_text}
+
+Provide treatment recommendations in this EXACT format. List products in order of effectiveness (highest first), prioritizing organic options.
 
 **Detected Disease:** {clean_disease}
 **Confidence:** {confidence * 100:.1f}%
@@ -321,7 +350,21 @@ Total Expected Rain (3 days): {total_forecast_rain}mm
 ═══════════════════════════════════════
 """
         
+        # Vector DB Search for Fertilizer
+        context_text = ""
+        if vdb_service:
+            try:
+                search_query = f"{crop} fertilizer {soil_type} {growth_stage}"
+                search_results = vdb_service.search(search_query, n_results=3)
+                if search_results and search_results['documents']:
+                    docs = search_results['documents'][0]
+                    context_text = "\nVERIFIED FERTILIZER DATA (Use these products/prices):\n" + "\n".join([f"- {d}" for d in docs])
+            except Exception as e:
+                print(f"Vector search failed: {e}")
+
         prompt = f"""You are consulting TWO world-class agricultural experts:
+
+{context_text}
 
 👩‍🔬 **Dr. Anita Desai, PhD** - Senior Soil Scientist
 - 25+ years at Indian Agricultural Research Institute (IARI)
