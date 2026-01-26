@@ -11,7 +11,7 @@ from typing import Dict, List, Optional, Any
 import requests
 
 # API Configuration
-OPENWEATHERMAP_API_KEY = os.environ.get("OPENWEATHERMAP_API_KEY", "91a462ea1a3054cc13234c943bec087a")
+OPENWEATHERMAP_API_KEY = os.environ.get("OPENWEATHERMAP_API_KEY", "")
 BASE_URL = "https://api.openweathermap.org/data/2.5"
 
 # Cache configuration
@@ -21,7 +21,7 @@ _weather_cache: Dict[str, Dict] = {}
 
 def get_api_key() -> str:
     """Get API key from environment or .env file."""
-    api_key = os.environ.get("OPENWEATHERMAP_API_KEY", "91a462ea1a3054cc13234c943bec087a")
+    api_key = os.environ.get("OPENWEATHERMAP_API_KEY", "")
     
     if not api_key:
         # Try loading from .env file
