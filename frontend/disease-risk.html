@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <title>Disease Risk Prediction - AgriTech AI</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="style.css?v=2" />
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Roboto&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Clean, minimal styling */
+        .section-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .section-icon {
+            font-size: 1.5em;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+            border-radius: 10px;
+            flex-shrink: 0;
+        }
+
+        /* Better card spacing */
+        .card {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08) !important;
+            border: 1px solid #e8e8e8 !important;
+        }
+
+        .card h3 {
+            font-size: 1.1em;
+            color: #333;
+            margin: 15px 0 10px 0;
+            font-weight: 600;
+        }
+
+        /* Cleaner form inputs */
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-group label {
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 6px;
+            display: block;
+        }
+
+        .form-text {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 1.1em;
+            color: white;
+        }
+
+        .risk-low {
+            background: linear-gradient(135deg, #28a745, #20c997);
+        }
+
+        .risk-medium {
+            background: linear-gradient(135deg, #ffc107, #fd7e14);
+            color: #333;
+        }
+
+        .risk-high {
+            background: linear-gradient(135deg, #dc3545, #c0392b);
+        }
+
+        .weather-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+            gap: 12px;
+            margin: 15px 0;
+        }
+
+        .weather-item {
+            background: #f8f9fa;
+            padding: 15px 10px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            transition: transform 0.2s;
+        }
+
+        .weather-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .weather-icon {
+            font-size: 1.6em;
+            margin-bottom: 8px;
+        }
+
+        .weather-value {
+            font-size: 1.25em;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+
+        .weather-label {
+            font-size: 0.8em;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .disease-item {
+            background: #fff;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            border-left: 4px solid #dc3545;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+        }
+
+        .disease-item.low {
+            border-left-color: #28a745;
+        }
+
+        .disease-item.medium {
+            border-left-color: #ffc107;
+        }
+
+        .disease-item.high {
+            border-left-color: #dc3545;
+        }
+
+        .alert-box {
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            background: #fff3e0;
+            border-left: 4px solid #ff9800;
+        }
+
+        .alert-box.high {
+            background: #ffebee;
+            border-left-color: #dc3545;
+        }
+
+        .alert-box.weather {
+            background: #e3f2fd;
+            border-left-color: #2196f3;
+        }
+
+        .prevention-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 10px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .prevention-item:last-child {
+            border-bottom: none;
+        }
+
+        .spray-status {
+            padding: 15px;
+            border-radius: 10px;
+            margin: 15px 0;
+        }
+
+        .spray-optimal {
+            background: #e8f5e9;
+            border: 1px solid #4caf50;
+        }
+
+        .spray-acceptable {
+            background: #fff3e0;
+            border: 1 px solid #ff9800;
+        }
+
+        .spray-avoid {
+            background: #ffebee;
+            border: 1px solid #f44336;
+        }
+
+        .forecast-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+            gap: 10px;
+            margin: 15px 0;
+        }
+
+        .forecast-day {
+            background: #f8f9fa;
+            padding: 12px 8px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+
+        .forecast-day:hover {
+            background: #e9ecef;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 30px;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #2e7d32;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px;
+        }
+
+        @keyframes spin {
+            0% {
+                transform: rotate(0deg);
+            }
+
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+
+        /* Better button styling */
+        .btn {
+            padding: 12px 24px;
+            font-size: 1em;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            box-shadow: 0 4px 12px rgba(46, 125, 50, 0.3);
+        }
+
+        .btn-primary:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 16px rgba(46, 125, 50, 0.4);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, #4caf50, #66bb6a);
+        }
+
+        /* STYLED COMPARISON TABLES */
+        .comparison-table {
+            overflow-x: auto;
+            margin: 20px 0;
+        }
+
+        .comparison-table table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .comparison-table thead {
+            background: linear-gradient(135deg, #2e7d32, #4caf50);
+            color: white;
+        }
+
+        .comparison-table th {
+            padding: 12px;
+            text-align: left;
+            font-weight: 600;
+            font-size: 0.95em;
+        }
+
+        .comparison-table td {
+            padding: 12px;
+            border-bottom: 1px solid #e0e0e0;
+            font-size: 0.9em;
+        }
+
+        .comparison-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .comparison-table tbody tr:hover {
+            background: #f5f5f5;
+        }
+
+        /* Effectiveness badges */
+        .effectiveness-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .effectiveness-very-high {
+            background: #4caf50;
+            color: white;
+        }
+
+        .effectiveness-high {
+            background: #8bc34a;
+            color: white;
+        }
+
+        .effectiveness-medium {
+            background: #ffc107;
+            color: #333;
+        }
+
+        .effectiveness-low {
+            background: #ff9800;
+            color: white;
+        }
+
+        /* Environmental impact badges */
+        .env-impact-badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.85em;
+            font-weight: 600;
+        }
+
+        .env-very-low {
+            background: #e8f5e9;
+            color: #2e7d32;
+            border: 1px solid #4caf50;
+        }
+
+        .env-low {
+            background: #f1f8e9;
+            color: #558b2f;
+            border: 1px solid #8bc34a;
+        }
+
+        .env-medium {
+            background: #fff3e0;
+            color: #e65100;
+            border: 1px solid #ff9800;
+        }
+
+        .env-high {
+            background: #ffebee;
+            color: #c62828;
+            border: 1px solid #f44336;
+        }
+
+        /* Harm to beneficials indicator */
+        .harm-indicator {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            padding: 4px 8px;
+            border-radius: 8px;
+            font-size: 0.85em;
+        }
+
+        .harm-low {
+            background: #e8f5e9;
+            color: #2e7d32;
+        }
+
+        .harm-medium {
+            background: #fff3e0;
+            color: #e65100;
+        }
+
+        .harm-high {
+            background: #ffebee;
+            color: #c62828;
+        }
+
+        /* Responsive table */
+        @media (max-width: 768px) {
+            .comparison-table table {
+                font-size: 0.85em;
+            }
+
+            .comparison-table th,
+            .comparison-table td {
+                padding: 8px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="app-layout">
+        <!-- LEFT SIDEBAR NAVIGATION -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="sidebar-logo">
+                    <span>🌱</span>
+                    <h2 data-translate="appName">AgriTech AI</h2>
+                </div>
+                <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">☰</button>
+            </div>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="index.html"><span class="nav-icon">🏠</span> <span data-translate="home">Home</span></a>
+                </li>
+                <li><a href="disease-detection.html"><span class="nav-icon">📷</span> <span
+                            data-translate="diseaseDetection">Disease Detection</span></a></li>
+                <li><a href="disease-risk.html" class="active"><span class="nav-icon">⚠️</span> <span
+                            data-translate="diseaseRisk">Disease Risk Prediction</span></a></li>
+                <li><a href="pest-risk.html"><span class="nav-icon">🐛</span> <span data-translate="pestRisk">Pest Risk
+                            Prediction</span></a></li>
+                <li><a href="fertilizer.html"><span class="nav-icon">🌱</span> <span
+                            data-translate="fertilizerRecommendation">Fertilizer Recommendation</span></a></li>
+            </ul>
+
+            <!-- Language Dropdown -->
+            <div class="language-section">
+                <div class="language-dropdown" id="languageDropdown">
+                    <button class="language-dropdown-btn" onclick="toggleLanguageDropdown()">
+                        <span class="lang-icon">🌐</span>
+                        <span class="lang-text" id="currentLangDisplay">English</span>
+                        <span class="lang-arrow">▼</span>
+                    </button>
+                    <div class="language-dropdown-menu">
+                        <div class="lang-option" data-lang="en" onclick="selectLanguage('en')">
+                            <span class="lang-flag">🇬🇧</span>
+                            <span class="lang-name">English</span>
+                        </div>
+                        <div class="lang-option" data-lang="hi" onclick="selectLanguage('hi')">
+                            <span class="lang-flag">🇮🇳</span>
+                            <span class="lang-name">हिंदी</span>
+                        </div>
+                        <div class="lang-option" data-lang="ta" onclick="selectLanguage('ta')">
+                            <span class="lang-flag">🇮🇳</span>
+                            <span class="lang-name">தமிழ்</span>
+                        </div>
+                        <div class="lang-option" data-lang="te" onclick="selectLanguage('te')">
+                            <span class="lang-flag">🇮🇳</span>
+                            <span class="lang-name">తెలుగు</span>
+                        </div>
+                        <div class="lang-option" data-lang="kn" onclick="selectLanguage('kn')">
+                            <span class="lang-flag">🇮🇳</span>
+                            <span class="lang-name">ಕನ್ನಡ</span>
+                        </div>
+                        <div class="lang-option" data-lang="ml" onclick="selectLanguage('ml')">
+                            <span class="lang-flag">🇮🇳</span>
+                            <span class="lang-name">മലയാളം</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+        <!-- MAIN CONTENT AREA -->
+        <div class="main-area">
+            <!-- HEADER -->
+            <header class="header">
+                <div class="header-content">
+                    <h1>Disease Risk Prediction</h1>
+                    <p class="tagline">Predict disease risk BEFORE symptoms appear using weather data</p>
+                </div>
+            </header>
+
+            <!-- PAGE CONTENT -->
+            <div class="page-content">
+                <!-- Input Form Card -->
+                <div class="card">
+                    <div class="section-header">
+                        <div class="section-icon">🌾</div>
+                        <h2 style="margin: 0;">Farm Details</h2>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Location Method</label>
+                        <select id="locationMethod" class="form-control" onchange="toggleLocationInput()">
+                            <option value="text">📝 Enter City/Pincode</option>
+                            <option value="gps">📍 Use GPS Coordinates (More Precise)</option>
+                        </select>
+                    </div>
+
+                    <!-- Text Location Input -->
+                    <div id="textLocationGroup" class="form-group">
+                        <label>Location (City or Pincode)</label>
+                        <input type="text" id="location" class="form-control" placeholder="e.g., Chennai or 600001"
+                            value="Chennai">
+                        <small class="form-text text-muted">Precision: ~5-10 km radius</small>
+                    </div>
+
+                    <!-- GPS Location Input -->
+                    <div id="gpsLocationGroup" class="form-group" style="display: none;">
+                        <label>GPS Coordinates</label>
+                        <button type="button" class="btn btn-success" onclick="getMyLocation()"
+                            style="width: 100%; margin-bottom: 10px;">
+                            📍 Use My Current Location
+                        </button>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="number" id="latitude" class="form-control" placeholder="Latitude"
+                                step="0.0001">
+                            <input type="number" id="longitude" class="form-control" placeholder="Longitude"
+                                step="0.0001">
+                        </div>
+                        <small class="form-text text-muted">Precision: <1 km (most accurate!)</small>
+                                <div id="gpsStatus" style="margin-top: 5px; font-size: 0.9em;"></div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Select Crop</label>
+                        <select id="cropSelect" class="form-control">
+                            <option value="">-- Choose Crop --</option>
+                            <option value="Rice">Rice</option>
+                            <option value="Tomato" selected>Tomato</option>
+                            <option value="Potato">Potato</option>
+                            <option value="Maize">Maize</option>
+                            <option value="Cotton">Cotton</option>
+                            <option value="Wheat">Wheat</option>
+                            <option value="Pepper">Pepper</option>
+                            <option value="Onion">Onion</option>
+                            <option value="Cabbage">Cabbage</option>
+                            <option value="Sugarcane">Sugarcane</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Growth Stage</label>
+                        <select id="growthStage" class="form-control">
+                            <option value="seedling">Seedling</option>
+                            <option value="vegetative" selected>Vegetative</option>
+                            <option value="flowering">Flowering</option>
+                            <option value="fruiting">Fruiting</option>
+                            <option value="ripening">Ripening</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Land Type</label>
+                        <select id="landType" class="form-control">
+                            <option value="flat" selected>Flat</option>
+                            <option value="sloped">Sloped (Increased runoff risk)</option>
+                            <option value="terrace">Terrace (Better water retention)</option>
+                        </select>
+                    </div>
+
+                    <div class="checkbox-group">
+                        <input type="checkbox" id="preferOrganic" checked />
+                        <label>Prefer Organic Solutions</label>
+                    </div>
+
+                    <button id="predictBtn" class="btn btn-primary" onclick="predictRisk()">⚡ Predict Disease
+                        Risk</button>
+                </div>
+
+                <!-- Loading State -->
+                <div id="loading" class="loading-spinner" style="display: none;">
+                    <div class="spinner"></div>
+                    <p>Analyzing weather patterns and calculating disease risk...</p>
+                </div>
+
+                <!-- Results Section -->
+                <div id="results" style="display: none;">
+
+                    <!-- Overall Risk Card -->
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="section-header">
+                            <div class="section-icon">📊</div>
+                            <h2 style="margin: 0;">Overall Disease Risk</h2>
+                        </div>
+                        <div style="display: flex; align-items: center; gap: 20px; margin: 15px 0;">
+                            <span id="riskLevel" class="risk-badge risk-low">LOW</span>
+                            <div>
+                                <strong id="riskScore">Risk Score: 25/100</strong>
+                                <p id="riskMessage" style="margin: 5px 0 0 0; color: #666;">Conditions are favorable</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather Card -->
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="section-header">
+                            <div class="section-icon">🌤</div>
+                            <h2 style="margin: 0;">Weather - <span id="weatherLocation">Chennai</span></h2>
+                        </div>
+                        <div class="weather-grid" id="weatherGrid"></div>
+
+                        <h3 style="margin-top: 25px; font-size: 1.1em; color: #555;">5-Day Forecast</h3>
+                        <div class="forecast-grid" id="forecastGrid"></div>
+                    </div>
+
+                    <!-- Spray Timing Card -->
+                    <div id="sprayTiming" class="spray-status spray-optimal" style="margin-top: 20px;">
+                        <h3 style="margin: 0 0 10px 0; font-size: 1.1em;">⏰ Application Timing</h3>
+                        <p id="sprayMessage"><strong>Optimal time:</strong> Early morning (6-9 AM)</p>
+                        <ul id="sprayWarnings" style="list-style: none; padding-left: 0; margin: 10px 0 0 0;"></ul>
+                    </div>
+
+                    <!-- Alerts Card -->
+                    <div class="card" id="alertsSection" style="margin-top: 20px; display: none;">
+                        <div class="section-header">
+                            <div class="section-icon" style="background: linear-gradient(135deg, #dc3545, #c0392b);">⚠
+                            </div>
+                            <h2 style="margin: 0;">Weather Alerts</h2>
+                        </div>
+                        <div id="alertsList"></div>
+                    </div>
+
+                    <!-- Disease Risks Card -->
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="section-header">
+                            <div class="section-icon" style="background: linear-gradient(135deg, #dc3545, #ff6b6b);">⚕
+                            </div>
+                            <h2 style="margin: 0;">Disease Risks</h2>
+                        </div>
+                        <div id="diseaseList"></div>
+                    </div>
+
+                    <!-- Preventive Measures Card -->
+                    <div class="card" style="margin-top: 20px; background: #f8f9fa;">
+                        <div class="section-header">
+                            <div class="section-icon" style="background: linear-gradient(135deg, #4caf50, #66bb6a);">🛡
+                            </div>
+                            <h2 style="margin: 0;">Preventive Measures</h2>
+                        </div>
+
+                        <h3>Recommended Sprays</h3>
+                        <div id="preventiveSprays"></div>
+
+                        <h3 style="margin-top: 15px;">Cultural Practices</h3>
+                        <div id="culturalPractices"></div>
+
+                        <h3 style="margin-top: 15px;">Monitoring Points</h3>
+                        <div id="monitoringPoints"></div>
+                    </div>
+
+                    <!-- General Recommendations Card -->
+                    <div class="card" style="margin-top: 20px;">
+                        <div class="section-header">
+                            <div class="section-icon" style="background: linear-gradient(135deg, #2196f3, #42a5f5);">💡
+                            </div>
+                            <h2 style="margin: 0;">Recommendations</h2>
+                        </div>
+                        <div id="generalRecommendations"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Language Scripts -->
+    <script src="translations.js"></script>
+    <script src="language-utils.js"></script>
+    <script src="disease-risk.js"></script>
+
+    <!-- Floating AI Chat Button -->
+    <button class="ai-chat-button" onclick="openChatbot()" title="Chat with AI Assistant">
+        <span class="chat-icon">💬</span>
+    </button>
+
+    <!-- Chatbot Modal -->
+    <div class="chatbot-modal" id="chatbotModal" onclick="closeChatbotOnBackdrop(event)">
+        <div class="chatbot-container">
+            <div class="chatbot-header">
+                <h3>🤖 AI Assistant</h3>
+                <button class="chatbot-close" onclick="closeChatbot()">×</button>
+            </div>
+            <iframe class="chatbot-iframe" id="chatbotIframe" src="" title="AI Chatbot">
+            </iframe>
+        </div>
+    </div>
+
+    <script>
+        const CHATBOT_URL = 'https://chatai2-lingua-chat-groq.vercel.app';
+
+        function openChatbot() {
+            const modal = document.getElementById('chatbotModal');
+            const iframe = document.getElementById('chatbotIframe');
+            iframe.src = CHATBOT_URL;
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeChatbot() {
+            const modal = document.getElementById('chatbotModal');
+            const iframe = document.getElementById('chatbotIframe');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
+            setTimeout(() => { iframe.src = ''; }, 300);
+        }
+
+        function closeChatbotOnBackdrop(event) {
+            if (event.target.id === 'chatbotModal') {
+                closeChatbot();
+            }
+        }
+
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape') {
+                closeChatbot();
+            }
+        });
+
+        function toggleMobileMenu() {
+            document.querySelector('.sidebar').classList.toggle('mobile-open');
+        }
+    </script>
+</body>
+
+</html>

@@ -9,6 +9,8 @@ const translations = {
         appName: "AgriTech AI",
         home: "Home",
         diseaseDetection: "Disease Detection",
+        diseaseRisk: "Disease Risk Prediction",
+        pestRisk: "Pest Risk Prediction",
         fertilizerRecommendation: "Fertilizer Recommendation",
         language: "Language",
 
@@ -37,6 +39,44 @@ const translations = {
         uploadTagline: "Upload a plant leaf image to detect diseases",
         processing: "Processing…",
 
+        // Disease Risk Prediction Page
+        diseaseRiskTitle: "Disease Risk Prediction",
+        diseaseRiskDesc: "Predict disease risk BEFORE symptoms appear using weather data",
+        farmDetails: "Farm Details",
+        locationMethod: "Location Method",
+        useGps: "Use GPS Coordinates (Most Accurate)",
+        useCityPincode: "Enter City/Pincode",
+        latitude: "Latitude",
+        longitude: "Longitude",
+        useMyLocation: "📍 Use My Current Location",
+        locationCityPincode: "Location (City or Pincode)",
+        predictDiseaseRisk: "🔮 Predict Disease Risk",
+        overallRiskAssessment: "Overall Risk Assessment",
+        weatherConditions: "Current Weather Conditions",
+        diseaseRisks: "Disease Risks",
+        preventiveMeasures: "Preventive Measures",
+        recommendedSprays: "Recommended Sprays",
+        culturalPractices: "Cultural Practices",
+        monitoringPoints: "Monitoring Points",
+        recommendations: "Recommendations",
+
+        // Pest Risk Prediction Page
+        pestRiskTitle: "Pest Risk Prediction",
+        pestRiskDesc: "Predict pest pressure BEFORE infestation using real-time weather data",
+        farmInformation: "Farm Information",
+        predictPestRisk: "🔍 Predict Pest Risk",
+        overallPestRisk: "Overall Pest Risk Assessment",
+        currentWeatherConditions: "Current Weather Conditions",
+        specificPestRisks: "Specific Pest Risks",
+        actionAlerts: "Action Alerts",
+        riskScore: "Risk Score",
+        riskFactors: "Risk Factors",
+        damageSymptoms: "Damage Symptoms",
+        temperature: "Temperature",
+        humidity: "Humidity",
+        conditions: "Conditions",
+        analyzingPestRisk: "Analyzing pest risk...",
+
         // Fertilizer Page
         farmInfo: "🚜 Farm Information",
         selectCrop: "Select Crop",
@@ -52,6 +92,17 @@ const translations = {
         fertilizerPlaceholder: "Your fertilizer recommendations will appear here after submitting farm information.",
         fertilizerTagline: "Get personalized fertilizer advice for your crops",
 
+        // Common UI Elements
+        loading: "Loading...",
+        error: "Error",
+        success: "Success",
+        submit: "Submit",
+        cancel: "Cancel",
+        highRisk: "HIGH RISK",
+        mediumRisk: "MEDIUM RISK",
+        lowRisk: "LOW RISK",
+        noData: "No data available",
+
         // Crops
         tomato: "Tomato",
         potato: "Potato",
@@ -63,16 +114,27 @@ const translations = {
         sugarcane: "Sugarcane",
         onion: "Onion",
         chilli: "Chilli",
+        brinjal: "Brinjal (Eggplant)",
+        groundnut: "Groundnut",
+        cabbage: "Cabbage",
 
         // Soil Types
         loamy: "Loamy",
         sandy: "Sandy",
         clay: "Clay",
+        clayLoam: "Clay Loam",
+        sandyLoam: "Sandy Loam",
+        blackCotton: "Black Cotton Soil",
+        redSoil: "Red Soil",
+        alluvial: "Alluvial Soil",
 
         // Growth Stages
         seedling: "Seedling",
         vegetative: "Vegetative",
-        flowering: "Flowering"
+        flowering: "Flowering",
+        tillering: "Tillering",
+        fruiting: "Fruiting/Pod Development",
+        ripening: "Ripening/Maturation"
     },
 
     hi: {
@@ -80,6 +142,8 @@ const translations = {
         appName: "एग्रीटेक AI",
         home: "होम",
         diseaseDetection: "रोग पहचान",
+        diseaseRisk: "रोग जोखिम भविष्यवाणी",
+        pestRisk: "कीट जोखिम भविष्यवाणी",
         fertilizerRecommendation: "उर्वरक सिफारिश",
         language: "भाषा",
 
@@ -108,6 +172,44 @@ const translations = {
         uploadTagline: "रोगों का पता लगाने के लिए पौधे की पत्ती की छवि अपलोड करें",
         processing: "प्रक्रिया जारी है…",
 
+        // Disease Risk Prediction Page
+        diseaseRiskTitle: "रोग जोखिम भविष्यवाणी",
+        diseaseRiskDesc: "मौसम डेटा का उपयोग करके लक्षण दिखाई देने से पहले रोग जोखिम की भविष्यवाणी करें",
+        farmDetails: "खेत का विवरण",
+        locationMethod: "स्थान विधि",
+        useGps: "GPS निर्देशांक का उपयोग करें (सबसे सटीक)",
+        useCityPincode: "शहर/पिनकोड दर्ज करें",
+        latitude: "अक्षांश",
+        longitude: "देशांतर",
+        useMyLocation: "📍 मेरा वर्तमान स्थान उपयोग करें",
+        locationCityPincode: "स्थान (शहर या पिनकोड)",
+        predictDiseaseRisk: "🔮 रोग जोखिम की भविष्यवाणी करें",
+        overallRiskAssessment: "समग्र जोखिम मूल्यांकन",
+        weatherConditions: "वर्तमान मौसम की स्थिति",
+        diseaseRisks: "रोग जोखिम",
+        preventiveMeasures: "निवारक उपाय",
+        recommendedSprays: "अनुशंसित स्प्रे",
+        culturalPractices: "सांस्कृतिक प्रथाएं",
+        monitoringPoints: "निगरानी बिंदु",
+        recommendations: "सिफारिशें",
+
+        // Pest Risk Prediction Page
+        pestRiskTitle: "कीट जोखिम भविष्यवाणी",
+        pestRiskDesc: "रीयल-टाइम मौसम डेटा का उपयोग करके संक्रमण से पहले कीट दबाव की भविष्यवाणी करें",
+        farmInformation: "खेत की जानकारी",
+        predictPestRisk: "🔍 कीट जोखिम की भविष्यवाणी करें",
+        overallPestRisk: "समग्र कीट जोखिम मूल्यांकन",
+        currentWeatherConditions: "वर्तमान मौसम की स्थिति",
+        specificPestRisks: "विशिष्ट कीट जोखिम",
+        actionAlerts: "कार्रवाई अलर्ट",
+        riskScore: "जोखिम स्कोर",
+        riskFactors: "जोखिम कारक",
+        damageSymptoms: "नुकसान के लक्षण",
+        temperature: "तापमान",
+        humidity: "आर्द्रता",
+        conditions: "स्थितियां",
+        analyzingPestRisk: "कीट जोखिम का विश्लेषण...",
+
         // Fertilizer Page
         farmInfo: "🚜 खेत की जानकारी",
         selectCrop: "फसल चुनें",
@@ -123,6 +225,17 @@ const translations = {
         fertilizerPlaceholder: "खेत की जानकारी जमा करने के बाद आपकी उर्वरक सिफारिशें यहां दिखाई देंगी।",
         fertilizerTagline: "अपनी फसलों के लिए व्यक्तिगत उर्वरक सलाह प्राप्त करें",
 
+        // Common UI Elements
+        loading: "लोड हो रहा है...",
+        error: "त्रुटि",
+        success: "सफलता",
+        submit: "जमा करें",
+        cancel: "रद्द करें",
+        highRisk: "उच्च जोखिम",
+        mediumRisk: "मध्यम जोखिम",
+        lowRisk: "कम जोखिम",
+        noData: "कोई डेटा उपलब्ध नहीं",
+
         // Crops
         tomato: "टमाटर",
         potato: "आलू",
@@ -134,16 +247,27 @@ const translations = {
         sugarcane: "गन्ना",
         onion: "प्याज",
         chilli: "मिर्च",
+        brinjal: "बैंगन",
+        groundnut: "मूंगफली",
+        cabbage: "पत्ता गोभी",
 
         // Soil Types
         loamy: "दोमट",
         sandy: "रेतीली",
         clay: "चिकनी मिट्टी",
+        clayLoam: "मृत्तिका दोमट",
+        sandyLoam: "बलुई दोमट",
+        blackCotton: "काली कपास मिट्टी",
+        redSoil: "लाल मिट्टी",
+        alluvial: "जलोढ़ मिट्टी",
 
         // Growth Stages
         seedling: "अंकुर",
         vegetative: "वानस्पतिक",
-        flowering: "फूल"
+        flowering: "फूल",
+        tillering: "कल्ले निकलना",
+        fruiting: "फल/फली विकास",
+        ripening: "पकना/परिपक्वता"
     },
 
     ta: {
@@ -210,6 +334,10 @@ const translations = {
         loamy: "களிமண்",
         sandy: "மணல்",
         clay: "களி",
+        clayLoam: "களிமண் கலவை",
+        sandyLoam: "மணல் கலவை",
+        blackCotton: "கருப்பு பருத்தி மண்",
+        redSoil: "சிவப்பு மண்",
 
         // Growth Stages
         seedling: "நாற்று",
@@ -281,6 +409,10 @@ const translations = {
         loamy: "గరిష్ట",
         sandy: "ఇసుక",
         clay: "బంక మట్టి",
+        clayLoam: "మృత్తిక లోమ్",
+        sandyLoam: "ఇసుక లోమ్",
+        blackCotton: "నల్ల పత్తి నేల",
+        redSoil: "ఎర్ర నేల",
 
         // Growth Stages
         seedling: "మొలక",
@@ -352,6 +484,10 @@ const translations = {
         loamy: "ಗೋರಡು",
         sandy: "ಮರಳು",
         clay: "ಜೇಡಿ",
+        clayLoam: "ಜೇಡಿ ಲೋಮ್",
+        sandyLoam: "ಮರಳು ಲೋಮ್",
+        blackCotton: "ಕಪ್ಪು ಹತ್ತಿ ಮಣ್ಣು",
+        redSoil: "ಕೆಂಪು ಮಣ್ಣು",
 
         // Growth Stages
         seedling: "ಸಸಿ",
@@ -423,6 +559,10 @@ const translations = {
         loamy: "ചെളി",
         sandy: "മണൽ",
         clay: "കളിമണ്ണ്",
+        clayLoam: "കളിമണ്ണ് ലോം",
+        sandyLoam: "മണൽ ലോം",
+        blackCotton: "കറുത്ത പരുത്തി മണ്ണ്",
+        redSoil: "ചുവന്ന മണ്ണ്",
 
         // Growth Stages
         seedling: "തൈ",

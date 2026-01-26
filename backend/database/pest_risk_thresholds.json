@@ -1,0 +1,395 @@
+{
+    "metadata": {
+        "source": "ICAR-National Bureau of Agricultural Insect Resources & State Agricultural Universities",
+        "description": "Weather-based pest risk thresholds for rule-based prediction (NO ML)",
+        "note": "Thresholds derived from pest population dynamics research and field observations"
+    },
+    "pests": {
+        "stem_borer": {
+            "common_name": "Stem Borer",
+            "affected_crops": [
+                "rice",
+                "wheat",
+                "maize",
+                "sugarcane"
+            ],
+            "temperature": {
+                "min": 23,
+                "max": 32,
+                "optimal": 28,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 70,
+                "max": 90,
+                "unit": "percent"
+            },
+            "growth_stages_at_risk": [
+                "tillering",
+                "vegetative",
+                "panicle_initiation"
+            ],
+            "rainfall_trigger_mm_3day": 30,
+            "seasonal_peak_months": [
+                "june",
+                "july",
+                "august",
+                "september"
+            ],
+            "preventive_measures": {
+                "organic": [
+                    "Release Trichogramma egg parasitoids (2-3 releases)",
+                    "Neem seed kernel extract spray (5%)",
+                    "Use pheromone traps for monitoring"
+                ],
+                "chemical": [
+                    "Cartap hydrochloride 4G @ 10 kg/acre",
+                    "Chlorantraniliprole 0.4G @ 4 kg/acre",
+                    "Fipronil 0.3G @ 10 kg/acre"
+                ]
+            },
+            "damage_symptoms": "Dead heart in vegetative stage, white ear heads in later stages"
+        },
+        "aphids": {
+            "common_name": "Aphids",
+            "affected_crops": [
+                "tomato",
+                "pepper",
+                "cabbage",
+                "wheat",
+                "cotton"
+            ],
+            "temperature": {
+                "min": 18,
+                "max": 28,
+                "optimal": 24,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 50,
+                "max": 75,
+                "unit": "percent"
+            },
+            "growth_stages_at_risk": [
+                "seedling",
+                "vegetative",
+                "flowering"
+            ],
+            "rainfall_trigger_mm_3day": 10,
+            "rainfall_note": "Low rainfall favors aphid buildup",
+            "seasonal_peak_months": [
+                "february",
+                "march",
+                "october",
+                "november"
+            ],
+            "preventive_measures": {
+                "organic": [
+                    "Neem oil spray (0.5%) at 7-day intervals",
+                    "Release ladybird beetles (Coccinellids)",
+                    "Yellow sticky traps for monitoring",
+                    "Garlic extract spray"
+                ],
+                "chemical": [
+                    "Imidacloprid 17.8 SL @ 0.25 ml/L",
+                    "Acetamiprid 20 SP @ 0.2 g/L",
+                    "Thiamethoxam 25 WG @ 0.2 g/L"
+                ]
+            },
+            "damage_symptoms": "Curled leaves, honeydew secretion, sooty mold, stunted growth"
+        },
+        "whitefly": {
+            "common_name": "Whitefly",
+            "affected_crops": [
+                "tomato",
+                "cotton",
+                "brinjal",
+                "pepper"
+            ],
+            "temperature": {
+                "min": 25,
+                "max": 35,
+                "optimal": 30,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 60,
+                "max": 85,
+                "unit": "percent"
+            },
+            "growth_stages_at_risk": [
+                "vegetative",
+                "flowering",
+                "fruiting"
+            ],
+            "rainfall_trigger_mm_3day": 5,
+            "rainfall_note": "Dry spells favor whitefly population",
+            "seasonal_peak_months": [
+                "june",
+                "july",
+                "august",
+                "september",
+                "october"
+            ],
+            "preventive_measures": {
+                "organic": [
+                    "Yellow sticky traps @ 10-15/acre",
+                    "Neem oil 0.5% spray",
+                    "Release Encarsia formosa parasitoids",
+                    "Reflective mulches to repel adults"
+                ],
+                "chemical": [
+                    "Spiromesifen 22.9 SC @ 1 ml/L",
+                    "Pyriproxyfen 10 EC @ 1 ml/L",
+                    "Diafenthiuron 50 WP @ 1 g/L"
+                ]
+            },
+            "damage_symptoms": "Yellow leaves, honeydew, sooty mold, leaf curl virus transmission"
+        },
+        "thrips": {
+            "common_name": "Thrips",
+            "affected_crops": [
+                "onion",
+                "tomato",
+                "pepper",
+                "cotton"
+            ],
+            "temperature": {
+                "min": 20,
+                "max": 30,
+                "optimal": 25,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 40,
+                "max": 70,
+                "unit": "percent"
+            },
+            "growth_stages_at_risk": [
+                "seedling",
+                "vegetative",
+                "flowering"
+            ],
+            "rainfall_trigger_mm_3day": 8,
+            "seasonal_peak_months": [
+                "march",
+                "april",
+                "may",
+                "september",
+                "october"
+            ],
+            "preventive_measures": {
+                "organic": [
+                    "Blue sticky traps for monitoring",
+                    "Neem oil spray 0.3%",
+                    "Beauveria bassiana (biocontrol fungus)",
+                    "Spinosad spray"
+                ],
+                "chemical": [
+                    "Fipronil 5 SC @ 2 ml/L",
+                    "Spinosad 45 SC @ 0.3 ml/L",
+                    "Dimethoate 30 EC @ 2 ml/L"
+                ]
+            },
+            "damage_symptoms": "Silver streaks on leaves, deformed flowers/fruits"
+        },
+        "leaf_miner": {
+            "common_name": "Leaf Miner",
+            "affected_crops": [
+                "tomato",
+                "brinjal",
+                "pepper",
+                "groundnut"
+            ],
+            "temperature": {
+                "min": 22,
+                "max": 32,
+                "optimal": 27,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 55,
+                "max": 80,
+                "unit": "percent"
+            },
+            "growth_stages_at_risk": [
+                "vegetative",
+                "flowering"
+            ],
+            "rainfall_trigger_mm_3day": 15,
+            "seasonal_peak_months": [
+                "june",
+                "july",
+                "august",
+                "september"
+            ],
+            "preventive_measures": {
+                "organic": [
+                    "Remove and destroy affected leaves",
+                    "Neem seed kernel extract 5%",
+                    "Yellow sticky traps for adult flies"
+                ],
+                "chemical": [
+                    "Abamectin 1.9 EC @ 0.5 ml/L",
+                    "Cyromazine 75 WP @ 0.5 g/L",
+                    "Azadirachtin 0.15% @ 2-3 ml/L"
+                ]
+            },
+            "damage_symptoms": "Serpentine mines on leaves, reduced photosynthesis"
+        },
+        "bollworm": {
+            "common_name": "American Bollworm / Pod Borer",
+            "affected_crops": [
+                "cotton",
+                "tomato",
+                "pepper",
+                "groundnut"
+            ],
+            "temperature": {
+                "min": 20,
+                "max": 35,
+                "optimal": 28,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 60,
+                "max": 85,
+                "unit": "percent"
+            },
+            "growth_stages_at_risk": [
+                "flowering",
+                "fruiting",
+                "boll_development"
+            ],
+            "rainfall_trigger_mm_3day": 20,
+            "seasonal_peak_months": [
+                "august",
+                "september",
+                "october",
+                "november"
+            ],
+            "preventive_measures": {
+                "organic": [
+                    "Install pheromone traps @ 5/acre",
+                    "Release Trichogramma brasiliensis",
+                    "NPV (Nuclear Polyhedrosis Virus) spray",
+                    "Hand-pick and destroy larvae"
+                ],
+                "chemical": [
+                    "Emamectin benzoate 5 SG @ 0.4 g/L",
+                    "Indoxacarb 14.5 SC @ 0.5 ml/L",
+                    "Chlorantraniliprole 18.5 SC @ 0.3 ml/L"
+                ]
+            },
+            "damage_symptoms": "Holes in fruits/bolls, bored pods, yield loss"
+        },
+        "jassids": {
+            "common_name": "Jassids (Leafhoppers)",
+            "affected_crops": [
+                "cotton",
+                "brinjal",
+                "groundnut"
+            ],
+            "temperature": {
+                "min": 24,
+                "max": 35,
+                "optimal": 30,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 50,
+                "max": 75,
+                "unit": "percent"
+            },
+            "growth_stages_at_risk": [
+                "seedling",
+                "vegetative",
+                "square_formation"
+            ],
+            "rainfall_trigger_mm_3day": 5,
+            "rainfall_note": "Low rainfall and dry conditions favor population buildup",
+            "seasonal_peak_months": [
+                "july",
+                "august",
+                "september"
+            ],
+            "preventive_measures": {
+                "organic": [
+                    "Neem oil spray 0.5%",
+                    "Pongamia oil spray",
+                    "Conserve natural enemies"
+                ],
+                "chemical": [
+                    "Thiamethoxam 25 WG @ 0.2 g/L",
+                    "Imidacloprid 17.8 SL @ 0.25 ml/L",
+                    "Acetamiprid 20 SP @ 0.2 g/L"
+                ]
+            },
+            "damage_symptoms": "Hopper burn, leaf curling, yellowing from edges"
+        },
+        "cutworm": {
+            "common_name": "Cutworm",
+            "affected_crops": [
+                "tomato",
+                "cabbage",
+                "pepper",
+                "cotton"
+            ],
+            "temperature": {
+                "min": 15,
+                "max": 30,
+                "optimal": 22,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 60,
+                "max": 85,
+                "unit": "percent"
+            },
+            "growth_stages_at_risk": [
+                "seedling"
+            ],
+            "rainfall_trigger_mm_3day": 25,
+            "seasonal_peak_months": [
+                "june",
+                "july",
+                "august"
+            ],
+            "preventive_measures": {
+                "organic": [
+                    "Collar placement around seedlings",
+                    "Hand-pick larvae at night",
+                    "Bt (Bacillus thuringiensis) spray"
+                ],
+                "chemical": [
+                    "Chlorpyrifos 20 EC @ 2 ml/L",
+                    "Quinalphos 25 EC @ 2 ml/L",
+                    "Profenophos 50 EC @ 2 ml/L"
+                ]
+            },
+            "damage_symptoms": "Seedlings cut at ground level, wilting, plant death"
+        }
+    },
+    "risk_scoring_weights": {
+        "temperature_match": 30,
+        "temperature_optimal": 10,
+        "humidity_match": 25,
+        "growth_stage_match": 25,
+        "seasonal_match": 20,
+        "rainfall_trigger": 10
+    },
+    "risk_classification": {
+        "low": {
+            "min": 0,
+            "max": 39
+        },
+        "medium": {
+            "min": 40,
+            "max": 69
+        },
+        "high": {
+            "min": 70,
+            "max": 100
+        }
+    }
+}

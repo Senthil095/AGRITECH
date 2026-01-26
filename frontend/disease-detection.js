@@ -79,12 +79,119 @@ async function detectDisease() {
 }
 
 function showResult(pred) {
-  const diseaseName = pred.disease.replace(/___/g, " - ").replace(/_/g, " ");
+  // Show only disease name
+  const diseaseName = pred.disease_name || pred.disease.replace(/___/g, " - ").replace(/_/g, " ");
+
   document.getElementById("detectedDisease").innerText = diseaseName;
   document.getElementById("diseaseConfidence").innerText =
     `Confidence: ${(pred.confidence * 100).toFixed(1)}%`;
   diseaseResult.style.display = "block";
+
+  // Extract crop name and fetch crop info
+  const cropName = extractCropFromDisease(pred.disease);
+  if (cropName && cropName.toLowerCase() !== 'healthy') {
+    fetchAndDisplayCropInfo(cropName);
+  } else {
+    // Hide crop info card if healthy or crop not found
+    document.getElementById("cropInfoCard").style.display = "none";
+  }
 }
+
+// Extract crop name from disease label (e.g., "Tomato___Early_Blight" -> "Tomato")
+function extractCropFromDisease(diseaseLabel) {
+  if (!diseaseLabel) return null;
+
+  // Split by "___" and take the first part
+  const parts = diseaseLabel.split("___");
+  if (parts.length > 0) {
+    return parts[0].trim();
+  }
+
+  return null;
+}
+
+// Fetch and display crop information
+async function fetchAndDisplayCropInfo(cropName) {
+  try {
+    const response = await fetch(`${API_BASE_URL}/crops/${cropName}`);
+    const data = await response.json();
+
+    if (data.error) {
+      console.error("Crop not found:", data.error);
+      document.getElementById("cropInfoCard").style.display = "none";
+      return;
+    }
+
+    displayCropInfo(data);
+  } catch (error) {
+    console.error("Error fetching crop info:", error);
+    document.getElementById("cropInfoCard").style.display = "none";
+  }
+}
+
+// Display crop information including common diseases
+function displayCropInfo(cropData) {
+  const cropInfoCard = document.getElementById("cropInfoCard");
+  const cropInfoTitle = document.getElementById("cropInfoTitle");
+  const cropInfoContent = document.getElementById("cropInfoContent");
+
+  cropInfoTitle.textContent = `${cropData.crop_name} - Crop Information`;
+
+  let html = '<div class="crop-info-section">';
+
+  // Common Diseases Section
+  if (cropData.common_diseases && cropData.common_diseases.length > 0) {
+    html += `
+      <div class="info-box" style="background: linear-gradient(135deg, #fff5f5 0%, #ffe5e5 100%); padding: 15px; border-radius: 8px; margin-bottom: 15px;">
+        <h3 style="color: #c53030; margin-top: 0;">⚠️ Common Diseases for ${cropData.crop_name}</h3>
+        <p style="margin-bottom: 10px; color: #555;">Be alert for these diseases commonly affecting ${cropData.crop_name.toLowerCase()} crops:</p>
+        <ul style="list-style: none; padding-left: 0;">
+          ${cropData.common_diseases.map(disease => `
+            <li style="padding: 5px 0; color: #2d3748;">
+              <span style="color: #c53030; font-weight: bold;">•</span> ${disease}
+            </li>
+          `).join('')}
+        </ul>
+      </div>
+    `;
+  }
+
+  // Growing Conditions Section
+  html += '<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; margin-top: 10px;">';
+
+  if (cropData.soil_preference && cropData.soil_preference.length > 0) {
+    html += `
+      <div class="info-box" style="background: #f0f7ff; padding: 12px; border-radius: 6px;">
+        <strong style="color: #2c5282;">🌍 Soil Type:</strong><br>
+        <span style="color: #4a5568;">${cropData.soil_preference.map(s => s.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())).join(', ')}</span>
+      </div>
+    `;
+  }
+
+  if (cropData.water_requirement) {
+    html += `
+      <div class="info-box" style="background: #e6f7ff; padding: 12px; border-radius: 6px;">
+        <strong style="color: #1e40af;">💧 Water Need:</strong><br>
+        <span style="color: #4a5568;">${cropData.water_requirement.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase())}</span>
+      </div>
+    `;
+  }
+
+  if (cropData.sowing_season && cropData.sowing_season.length > 0) {
+    html += `
+      <div class="info-box" style="background: #f0fff4; padding: 12px; border-radius: 6px;">
+        <strong style="color: #22543d;">🌾 Season:</strong><br>
+        <span style="color: #4a5568;">${cropData.sowing_season.join(', ')}</span>
+      </div>
+    `;
+  }
+
+  html += '</div></div>';
+
+  cropInfoContent.innerHTML = html;
+  cropInfoCard.style.display = "block";
+}
+
 
 function showPesticides(list) {
   if (list.length === 0 || (list.length === 1 && list[0].name.includes("No pesticide"))) {
@@ -184,6 +291,11 @@ function showAIRecommendations(aiRecs) {
       <div class="ai-section medicine-section">
         <h4>💊 Commercial Medicines</h4>
         <div class="content">${formatText(aiRecs.commercial_medicines)}</div>
+      </div>
+      
+      <div class="ai-section comparison-section">
+        <h4>📊 Treatment Comparison</h4>
+        <div class="content comparison-table">${formatText(aiRecs.comparison_table || "")}</div>
       </div>
       
       <div class="ai-section prevention-section">

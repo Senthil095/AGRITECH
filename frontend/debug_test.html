@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Debug Test</title>
+</head>
+
+<body>
+    <h1>Disease Risk API Debug Test</h1>
+    <button onclick="testAPI()">Test API Call</button>
+    <div id="output" style="white-space: pre-wrap; margin-top: 20px;"></div>
+
+    <script>
+        async function testAPI() {
+            const output = document.getElementById('output');
+            output.textContent = 'Loading...';
+
+            try {
+                const response = await fetch('http://127.0.0.1:8000/predict-disease-risk', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        crop: "Tomato",
+                        growth_stage: "vegetative",
+                        location: "600001",
+                        prefer_organic: true,
+                        land_type: "flat"
+                    })
+                });
+
+                const data = await response.json();
+
+                // Detailed breakdown
+                const weatherData = data.weather_data;
+                const current = weatherData.current_weather;
+
+                output.textContent = `
+=== FULL RESPONSE ===
+${JSON.stringify(data, null, 2)}
+
+=== WEATHER DATA EXTRACTION ===
+Location from query: ${data.location}
+Weather Success: ${weatherData.success}
+Current Weather Location: ${current.location}
+Temperature: ${current.temperature?.current}°C
+Humidity: ${current.humidity?.value}%
+Wind: ${current.wind?.speed} km/h
+Conditions: ${current.conditions?.main}
+Rainfall: ${current.rainfall?.last_3h} mm
+
+=== WHAT THE FRONTEND SEES ===
+weatherData.current_weather: ${current !== undefined}
+current.temperature.current: ${current.temperature?.current}
+current.humidity.value: ${current.humidity?.value}
+                `;
+            } catch (error) {
+                output.textContent = 'ERROR: ' + error.message;
+            }
+        }
+    </script>
+</body>
+
+</html>

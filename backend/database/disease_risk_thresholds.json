@@ -1,0 +1,939 @@
+{
+    "disease_thresholds": {
+        "early_blight": {
+            "crops": [
+                "tomato",
+                "potato"
+            ],
+            "temperature": {
+                "min": 24,
+                "max": 29,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 80,
+                "max": 100,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 0,
+                "max": 50,
+                "trigger_mm_per_week": 25
+            },
+            "growth_stages_at_risk": [
+                "vegetative",
+                "flowering",
+                "fruiting"
+            ],
+            "risk_severity": "high",
+            "onset_days": 3,
+            "symptoms": [
+                "Brown spots with concentric rings on lower leaves",
+                "Yellowing around spots",
+                "Leaf drop"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Apply neem oil spray (5ml/L)",
+                        "timing": "Every 7 days",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Spray Trichoderma viride (5g/L)",
+                        "timing": "At planting and 15 days after",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Mulching with dry straw",
+                        "timing": "Before monsoon",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Ensure proper plant spacing (60cm)",
+                        "timing": "At transplanting",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Spray Mancozeb 75% WP (2.5g/L)",
+                        "timing": "At first sign or preventively",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply Chlorothalonil (2g/L)",
+                        "timing": "Alternate with Mancozeb",
+                        "priority": 2
+                    }
+                ]
+            }
+        },
+        "late_blight": {
+            "crops": [
+                "tomato",
+                "potato"
+            ],
+            "temperature": {
+                "min": 10,
+                "max": 24,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 85,
+                "max": 100,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 20,
+                "max": 200,
+                "trigger_mm_per_week": 40
+            },
+            "growth_stages_at_risk": [
+                "vegetative",
+                "flowering",
+                "tuber_initiation",
+                "tuber_bulking"
+            ],
+            "risk_severity": "critical",
+            "onset_days": 2,
+            "symptoms": [
+                "Water-soaked lesions on leaves",
+                "White fungal growth under leaves",
+                "Rapid plant death"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Apply Bordeaux mixture (1%)",
+                        "timing": "Every 10-14 days",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Spray copper oxychloride (3g/L)",
+                        "timing": "Before rain season",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Remove lower leaves touching soil",
+                        "timing": "Weekly",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Improve air circulation",
+                        "timing": "Continuous",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Apply Metalaxyl + Mancozeb (2.5g/L)",
+                        "timing": "At first warning or every 7-10 days",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Spray Cymoxanil + Mancozeb",
+                        "timing": "Alternate with above",
+                        "priority": 2
+                    }
+                ]
+            }
+        },
+        "powdery_mildew": {
+            "crops": [
+                "tomato",
+                "pepper",
+                "wheat",
+                "grapes"
+            ],
+            "temperature": {
+                "min": 20,
+                "max": 30,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 50,
+                "max": 80,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 0,
+                "max": 20,
+                "trigger_mm_per_week": 10
+            },
+            "growth_stages_at_risk": [
+                "vegetative",
+                "flowering",
+                "fruiting"
+            ],
+            "risk_severity": "medium",
+            "onset_days": 5,
+            "symptoms": [
+                "White powdery spots on leaves",
+                "Leaf curling",
+                "Reduced yield"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Spray milk solution (1:9 with water)",
+                        "timing": "Weekly",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply sulfur dust (3g/L)",
+                        "timing": "Every 10-15 days",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Spray potassium bicarbonate",
+                        "timing": "At first sign",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Ensure good air circulation",
+                        "timing": "Continuous",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Apply Carbendazim (1g/L)",
+                        "timing": "Every 10-15 days",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Spray Propiconazole (1ml/L)",
+                        "timing": "Alternate with Carbendazim",
+                        "priority": 2
+                    }
+                ]
+            }
+        },
+        "rice_blast": {
+            "crops": [
+                "rice"
+            ],
+            "temperature": {
+                "min": 20,
+                "max": 28,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 85,
+                "max": 100,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 30,
+                "max": 200,
+                "trigger_mm_per_week": 50
+            },
+            "growth_stages_at_risk": [
+                "seedling",
+                "tillering",
+                "panicle_initiation",
+                "flowering"
+            ],
+            "risk_severity": "critical",
+            "onset_days": 3,
+            "symptoms": [
+                "Diamond-shaped lesions on leaves",
+                "Neck rot",
+                "White panicles (dead heads)"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Seed treatment with Trichoderma (5g/kg)",
+                        "timing": "Before sowing",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply silica-based fertilizers",
+                        "timing": "At tillering",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Balanced nitrogen application",
+                        "timing": "Split doses",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Maintain 5cm water level",
+                        "timing": "During tillering",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Spray Tricyclazole (0.6g/L)",
+                        "timing": "At boot leaf stage",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply Isoprothiolane (1.5ml/L)",
+                        "timing": "At 50% flowering",
+                        "priority": 2
+                    }
+                ]
+            }
+        },
+        "bacterial_blight": {
+            "crops": [
+                "rice",
+                "cotton"
+            ],
+            "temperature": {
+                "min": 25,
+                "max": 34,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 80,
+                "max": 100,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 50,
+                "max": 300,
+                "trigger_mm_per_week": 75
+            },
+            "growth_stages_at_risk": [
+                "tillering",
+                "vegetative",
+                "flowering"
+            ],
+            "risk_severity": "high",
+            "onset_days": 4,
+            "symptoms": [
+                "Water-soaked streaks on leaves",
+                "Yellow to white lesions",
+                "Leaf blight"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Spray Pseudomonas fluorescens (10g/L)",
+                        "timing": "Twice at 30 and 45 days",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply neem cake (150kg/acre)",
+                        "timing": "At transplanting",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Use resistant varieties",
+                        "timing": "At sowing",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Avoid excessive nitrogen",
+                        "timing": "Throughout season",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Spray Streptocycline (0.5g/L) + Copper oxychloride",
+                        "timing": "At first warning",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Drain field and apply copper",
+                        "timing": "During heavy infection",
+                        "priority": 2
+                    }
+                ]
+            }
+        },
+        "downy_mildew": {
+            "crops": [
+                "maize",
+                "onion",
+                "cabbage",
+                "grapes"
+            ],
+            "temperature": {
+                "min": 15,
+                "max": 25,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 90,
+                "max": 100,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 25,
+                "max": 150,
+                "trigger_mm_per_week": 35
+            },
+            "growth_stages_at_risk": [
+                "seedling",
+                "vegetative"
+            ],
+            "risk_severity": "high",
+            "onset_days": 3,
+            "symptoms": [
+                "Yellow patches on upper leaf",
+                "Downy growth underneath",
+                "Stunted growth"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Spray Bordeaux mixture (0.5%)",
+                        "timing": "Every 10-12 days",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply copper hydroxide",
+                        "timing": "Preventively",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Improve drainage",
+                        "timing": "Before monsoon",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Wide spacing for air circulation",
+                        "timing": "At planting",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Spray Metalaxyl (1g/L)",
+                        "timing": "At seedling stage",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply Fosetyl aluminium",
+                        "timing": "Every 14 days",
+                        "priority": 2
+                    }
+                ]
+            }
+        },
+        "rust": {
+            "crops": [
+                "wheat",
+                "groundnut",
+                "sugarcane"
+            ],
+            "temperature": {
+                "min": 15,
+                "max": 25,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 80,
+                "max": 95,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 10,
+                "max": 80,
+                "trigger_mm_per_week": 20
+            },
+            "growth_stages_at_risk": [
+                "vegetative",
+                "flowering",
+                "heading",
+                "grain_filling"
+            ],
+            "risk_severity": "high",
+            "onset_days": 5,
+            "symptoms": [
+                "Orange/brown pustules on leaves",
+                "Powder when touched",
+                "Premature leaf death"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Spray sulfur (2g/L)",
+                        "timing": "At first symptoms",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply potassium-rich fertilizers",
+                        "timing": "At tillering",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Remove volunteer plants",
+                        "timing": "Before sowing",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Use resistant varieties",
+                        "timing": "At sowing",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Apply Propiconazole (1ml/L)",
+                        "timing": "At boot stage and repeat",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Spray Tebuconazole",
+                        "timing": "At flag leaf stage",
+                        "priority": 2
+                    }
+                ]
+            }
+        },
+        "anthracnose": {
+            "crops": [
+                "pepper",
+                "tomato",
+                "onion",
+                "mango"
+            ],
+            "temperature": {
+                "min": 24,
+                "max": 32,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 85,
+                "max": 100,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 40,
+                "max": 200,
+                "trigger_mm_per_week": 60
+            },
+            "growth_stages_at_risk": [
+                "flowering",
+                "fruiting",
+                "ripening"
+            ],
+            "risk_severity": "high",
+            "onset_days": 4,
+            "symptoms": [
+                "Sunken spots on fruits",
+                "Black/brown lesions",
+                "Fruit rot"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Spray Trichoderma harzianum (5g/L)",
+                        "timing": "Weekly during fruiting",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply garlic-chili extract",
+                        "timing": "Every 5-7 days",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Remove infected fruits immediately",
+                        "timing": "Daily monitoring",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Avoid overhead irrigation",
+                        "timing": "Throughout fruiting",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Spray Carbendazim (1g/L)",
+                        "timing": "At flowering and fruit set",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply Mancozeb + Carbendazim",
+                        "timing": "Alternate weekly",
+                        "priority": 2
+                    }
+                ]
+            }
+        },
+        "wilt": {
+            "crops": [
+                "tomato",
+                "brinjal",
+                "cotton",
+                "pepper"
+            ],
+            "temperature": {
+                "min": 25,
+                "max": 35,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 60,
+                "max": 90,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 20,
+                "max": 100,
+                "trigger_mm_per_week": 30
+            },
+            "growth_stages_at_risk": [
+                "vegetative",
+                "flowering",
+                "fruiting"
+            ],
+            "risk_severity": "critical",
+            "onset_days": 7,
+            "symptoms": [
+                "Yellowing and wilting of leaves",
+                "Brown vascular discoloration",
+                "Plant death"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Apply Trichoderma viride to soil (2.5kg/acre)",
+                        "timing": "At transplanting",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Soil solarization",
+                        "timing": "Before planting (summer)",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Crop rotation with non-host",
+                        "timing": "Every 2-3 years",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Use resistant rootstocks",
+                        "timing": "At nursery",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Drench Carbendazim (1g/L) at root zone",
+                        "timing": "At transplanting",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply Benomyl soil drench",
+                        "timing": "15 days after transplanting",
+                        "priority": 2
+                    }
+                ]
+            }
+        },
+        "leaf_curl": {
+            "crops": [
+                "tomato",
+                "pepper",
+                "cotton"
+            ],
+            "temperature": {
+                "min": 28,
+                "max": 38,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 40,
+                "max": 75,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 0,
+                "max": 30,
+                "trigger_mm_per_week": 10
+            },
+            "growth_stages_at_risk": [
+                "seedling",
+                "vegetative",
+                "flowering"
+            ],
+            "risk_severity": "high",
+            "onset_days": 10,
+            "symptoms": [
+                "Upward curling of leaves",
+                "Stunted growth",
+                "Reduced fruit set"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Yellow sticky traps for whiteflies",
+                        "timing": "From transplanting",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Spray neem oil (3ml/L)",
+                        "timing": "Every 7 days",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Install insect-proof net nursery",
+                        "timing": "At seedling stage",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Remove infected plants immediately",
+                        "timing": "On detection",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Spray Imidacloprid (0.5ml/L) for vector control",
+                        "timing": "Seedling and vegetative stage",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply Thiamethoxam",
+                        "timing": "Alternate with above",
+                        "priority": 2
+                    }
+                ]
+            }
+        },
+        "smut": {
+            "crops": [
+                "wheat",
+                "maize",
+                "sugarcane"
+            ],
+            "temperature": {
+                "min": 25,
+                "max": 35,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 70,
+                "max": 90,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 15,
+                "max": 60,
+                "trigger_mm_per_week": 25
+            },
+            "growth_stages_at_risk": [
+                "flowering",
+                "heading",
+                "tasseling",
+                "silking"
+            ],
+            "risk_severity": "medium",
+            "onset_days": 7,
+            "symptoms": [
+                "Black powdery masses replacing grain",
+                "Swollen infected parts",
+                "Spore release"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Hot water seed treatment (52°C for 10 min)",
+                        "timing": "Before sowing",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Use certified disease-free seeds",
+                        "timing": "At sowing",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Remove and burn infected plants",
+                        "timing": "Before spore release",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Crop rotation",
+                        "timing": "Every 2 years",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Seed treatment with Carboxin (2g/kg)",
+                        "timing": "Before sowing",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply Thiram (2.5g/kg seed)",
+                        "timing": "At sowing",
+                        "priority": 2
+                    }
+                ]
+            }
+        },
+        "boll_rot": {
+            "crops": [
+                "cotton"
+            ],
+            "temperature": {
+                "min": 25,
+                "max": 35,
+                "unit": "celsius"
+            },
+            "humidity": {
+                "min": 85,
+                "max": 100,
+                "unit": "percent"
+            },
+            "rainfall": {
+                "min": 50,
+                "max": 200,
+                "trigger_mm_per_week": 80
+            },
+            "growth_stages_at_risk": [
+                "boll_development",
+                "maturation"
+            ],
+            "risk_severity": "high",
+            "onset_days": 4,
+            "symptoms": [
+                "Rotting of bolls",
+                "Grey/white fungal growth",
+                "Premature boll drop"
+            ],
+            "preventive_actions": {
+                "organic": [
+                    {
+                        "action": "Spray Trichoderma viride (5g/L)",
+                        "timing": "At boll formation",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Improve field drainage",
+                        "timing": "Before monsoon",
+                        "priority": 2
+                    },
+                    {
+                        "action": "Avoid excessive nitrogen",
+                        "timing": "After squaring",
+                        "priority": 3
+                    },
+                    {
+                        "action": "Remove dropped bolls",
+                        "timing": "Regularly",
+                        "priority": 4
+                    }
+                ],
+                "chemical": [
+                    {
+                        "action": "Spray Mancozeb (2.5g/L)",
+                        "timing": "At early boll stage",
+                        "priority": 1
+                    },
+                    {
+                        "action": "Apply Copper oxychloride",
+                        "timing": "During humid periods",
+                        "priority": 2
+                    }
+                ]
+            }
+        }
+    },
+    "weather_risk_levels": {
+        "low": {
+            "humidity_below": 70,
+            "description": "Normal conditions, routine monitoring"
+        },
+        "medium": {
+            "humidity_range": [
+                70,
+                85
+            ],
+            "description": "Elevated risk, increase monitoring"
+        },
+        "high": {
+            "humidity_above": 85,
+            "description": "High risk, implement preventive measures immediately"
+        }
+    },
+    "general_preventive_measures": {
+        "seed_treatment": {
+            "organic": [
+                "Trichoderma viride (5-10g/kg seed)",
+                "Pseudomonas fluorescens (10g/kg seed)",
+                "Hot water treatment (52°C, 10 min)"
+            ],
+            "chemical": [
+                "Thiram (2.5g/kg seed)",
+                "Carboxin (2g/kg seed)",
+                "Carbendazim (2g/kg seed)"
+            ]
+        },
+        "nursery_management": [
+            "Use disease-free seeds",
+            "Soil solarization for 2-3 weeks",
+            "Raised nursery beds for drainage",
+            "Avoid overcrowding of seedlings"
+        ],
+        "field_management": [
+            "Proper plant spacing for air circulation",
+            "Avoid overhead irrigation during disease-prone periods",
+            "Remove and destroy crop residues",
+            "Balanced fertilizer application (avoid excess nitrogen)"
+        ],
+        "irrigation_control": {
+            "high_humidity_days": "Reduce irrigation frequency",
+            "monsoon_period": "Ensure proper drainage",
+            "fungal_disease_risk": "Irrigate in morning, not evening"
+        }
+    },
+    "application_timing_rules": {
+        "rain_forecast": {
+            "spray_before_rain_hours": 6,
+            "warning": "Do not spray if rain expected within 6 hours - product will wash off",
+            "safe_window": "Apply 24 hours before expected rain for systemic products"
+        },
+        "wind_conditions": {
+            "max_wind_speed_kmph": 15,
+            "warning": "Avoid spraying if wind speed exceeds 15 km/h - causes drift",
+            "optimal": "Early morning (6-9 AM) or evening (4-6 PM) when wind is calm"
+        },
+        "humidity_timing": {
+            "optimal_humidity_percent": [
+                60,
+                80
+            ],
+            "warning": "Above 90% humidity reduces spray efficiency"
+        },
+        "temperature_timing": {
+            "max_temperature_celsius": 35,
+            "warning": "Avoid spraying above 35°C - rapid evaporation reduces effectiveness"
+        }
+    },
+    "land_type_modifiers": {
+        "flat": {
+            "dosage_modifier": 1.0,
+            "application_method": "Standard broadcast or foliar spray",
+            "special_considerations": []
+        },
+        "sloped": {
+            "dosage_modifier": 1.15,
+            "application_method": "Apply in contour lines, bottom-up approach",
+            "special_considerations": [
+                "Increased runoff risk during rain",
+                "Apply granular fertilizers rather than liquid when possible",
+                "Create mini-bunds to prevent runoff"
+            ]
+        },
+        "terrace": {
+            "dosage_modifier": 0.9,
+            "application_method": "Individual terrace application, focus on root zone",
+            "special_considerations": [
+                "Better water retention reduces leaching",
+                "Apply at lower rates due to concentration effect",
+                "Drain excess water from terrace edges"
+            ]
+        }
+    }
+}

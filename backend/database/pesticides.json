@@ -4,7 +4,13 @@
       "id": "P1",
       "name": "Neem Oil",
       "type": "organic",
-      "target_diseases": ["early_blight", "late_blight", "powdery_mildew"],
+      "target_diseases": [
+        "early_blight",
+        "late_blight",
+        "powdery_mildew",
+        "aphids",
+        "whiteflies"
+      ],
       "price_per_liter": 200,
       "dosage": "2-3 ml per liter of water",
       "frequency": "Every 7-10 days",
@@ -12,13 +18,25 @@
       "effectiveness": "medium",
       "safety_interval": "1 day",
       "harm_to_beneficials": "low",
-      "crops": ["tomato", "potato", "rice"]
+      "crops": [
+        "tomato",
+        "potato",
+        "rice",
+        "pepper",
+        "brinjal"
+      ],
+      "application_method": "Foliar spray, early morning or evening"
     },
     {
       "id": "P2",
       "name": "Garlic-Chili Extract",
       "type": "organic",
-      "target_diseases": ["aphids", "mites", "bacterial_spot"],
+      "target_diseases": [
+        "aphids",
+        "mites",
+        "bacterial_spot",
+        "thrips"
+      ],
       "price_per_liter": 50,
       "dosage": "10% solution spray",
       "frequency": "Weekly",
@@ -26,13 +44,21 @@
       "effectiveness": "low",
       "safety_interval": "0 days",
       "harm_to_beneficials": "very_low",
-      "crops": ["all"]
+      "crops": [
+        "all"
+      ],
+      "preparation": "Crush 100g garlic + 50g chili in 1L water, strain after 24 hours"
     },
     {
       "id": "P3",
-      "name": "Copper Oxychloride",
+      "name": "Copper Oxychloride 50% WP",
       "type": "chemical",
-      "target_diseases": ["bacterial_blight", "leaf_spot", "blight"],
+      "target_diseases": [
+        "bacterial_blight",
+        "leaf_spot",
+        "blight",
+        "anthracnose"
+      ],
       "price_per_kg": 300,
       "dosage": "2-3 g per liter of water",
       "frequency": "Every 10-15 days",
@@ -40,36 +66,406 @@
       "effectiveness": "high",
       "safety_interval": "7 days",
       "harm_to_beneficials": "medium",
-      "warning": "Copper accumulates in soil"
+      "crops": [
+        "tomato",
+        "potato",
+        "pepper",
+        "grapes"
+      ],
+      "warning": "Copper accumulates in soil. Avoid excessive use"
     },
     {
       "id": "P4",
-      "name": "Chlorpyrifos",
+      "name": "Mancozeb 75% WP",
       "type": "chemical",
-      "target_diseases": ["borers", "caterpillars", "soil_pests"],
-      "price_per_liter": 500,
-      "dosage": "1-2 ml per liter of water",
-      "frequency": "As needed",
-      "environmental_impact": "very_high",
+      "target_diseases": [
+        "early_blight",
+        "late_blight",
+        "leaf_spot",
+        "anthracnose"
+      ],
+      "price_per_kg": 400,
+      "dosage": "2-3 g per liter of water",
+      "frequency": "Every 7-10 days",
+      "environmental_impact": "medium",
       "effectiveness": "very_high",
-      "safety_interval": "15 days",
-      "harm_to_beneficials": "high",
-      "warning": "Highly toxic to bees and aquatic life. Use only as last resort."
+      "safety_interval": "7 days",
+      "harm_to_beneficials": "medium",
+      "crops": [
+        "tomato",
+        "potato",
+        "grapes",
+        "mango"
+      ],
+      "warning": "Wear protective equipment during application"
     },
     {
       "id": "P5",
       "name": "Trichoderma Viride",
       "type": "bio_fungicide",
-      "target_diseases": ["root_rot", "wilt", "damping_off"],
+      "target_diseases": [
+        "root_rot",
+        "wilt",
+        "damping_off",
+        "seed_rot"
+      ],
       "price_per_kg": 400,
-      "dosage": "5-10 g per kg seed treatment",
-      "frequency": "Seed treatment + soil application",
+      "dosage": "5-10 g per kg seed treatment, 2.5kg/acre soil application",
+      "frequency": "Seed treatment + soil application at planting",
       "environmental_impact": "very_low",
       "effectiveness": "high",
       "safety_interval": "0 days",
       "harm_to_beneficials": "very_low",
-      "crops": ["all"],
-      "additional_benefits": "Improves soil health"
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Improves soil health and nutrient availability"
+    },
+    {
+      "id": "P6",
+      "name": "Bacillus thuringiensis (Bt)",
+      "type": "bio_pesticide",
+      "target_diseases": [
+        "caterpillars",
+        "borers",
+        "leaf_miners",
+        "fruit_borers"
+      ],
+      "price_per_kg": 450,
+      "dosage": "1-2 g per liter of water",
+      "frequency": "Every 7-10 days during pest infestation",
+      "environmental_impact": "very_low",
+      "effectiveness": "high",
+      "safety_interval": "0 days",
+      "harm_to_beneficials": "very_low",
+      "crops": [
+        "tomato",
+        "cotton",
+        "cabbage",
+        "brinjal"
+      ],
+      "additional_benefits": "Specific to caterpillars, safe for beneficial insects"
+    },
+    {
+      "id": "P7",
+      "name": "Pseudomonas fluorescens",
+      "type": "bio_fungicide",
+      "target_diseases": [
+        "damping_off",
+        "root_rot",
+        "wilt",
+        "leaf_blight"
+      ],
+      "price_per_kg": 350,
+      "dosage": "10g per kg seed, 2.5kg/acre soil application",
+      "frequency": "Seed treatment + soil drench",
+      "environmental_impact": "very_low",
+      "effectiveness": "medium",
+      "safety_interval": "0 days",
+      "harm_to_beneficials": "very_low",
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Promotes plant growth and nutrient uptake"
+    },
+    {
+      "id": "P8",
+      "name": "Carbendazim 50% WP",
+      "type": "chemical",
+      "target_diseases": [
+        "powdery_mildew",
+        "leaf_spot",
+        "anthracnose",
+        "fruit_rot"
+      ],
+      "price_per_kg": 600,
+      "dosage": "1 g per liter of water",
+      "frequency": "Every 10-15 days",
+      "environmental_impact": "medium",
+      "effectiveness": "very_high",
+      "safety_interval": "7 days",
+      "harm_to_beneficials": "medium",
+      "crops": [
+        "tomato",
+        "grapes",
+        "mango",
+        "rice"
+      ],
+      "warning": "Pre-harvest interval of 7 days mandatory"
+    },
+    {
+      "id": "P9",
+      "name": "Imidacloprid 17.8% SL",
+      "type": "chemical",
+      "target_diseases": [
+        "aphids",
+        "whiteflies",
+        "jassids",
+        "thrips"
+      ],
+      "price_per_liter": 800,
+      "dosage": "0.3-0.5 ml per liter of water",
+      "frequency": "As needed, maximum 2-3 applications per season",
+      "environmental_impact": "high",
+      "effectiveness": "very_high",
+      "safety_interval": "14 days",
+      "harm_to_beneficials": "high",
+      "crops": [
+        "cotton",
+        "rice",
+        "vegetables"
+      ],
+      "warning": "Toxic to bees. Do not spray during flowering"
+    },
+    {
+      "id": "P10",
+      "name": "Beauveria bassiana",
+      "type": "bio_pesticide",
+      "target_diseases": [
+        "whiteflies",
+        "aphids",
+        "thrips",
+        "beetles"
+      ],
+      "price_per_kg": 500,
+      "dosage": "5-10 g per liter of water",
+      "frequency": "Every 7-10 days",
+      "environmental_impact": "very_low",
+      "effectiveness": "medium",
+      "safety_interval": "0 days",
+      "harm_to_beneficials": "very_low",
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Natural fungus that infects insect pests"
+    },
+    {
+      "id": "P11",
+      "name": "Azadirachtin 0.03% EC",
+      "type": "organic",
+      "target_diseases": [
+        "aphids",
+        "whiteflies",
+        "leaf_miners",
+        "caterpillars"
+      ],
+      "price_per_liter": 650,
+      "dosage": "2-3 ml per liter of water",
+      "frequency": "Every 7-10 days",
+      "environmental_impact": "very_low",
+      "effectiveness": "medium",
+      "safety_interval": "1 day",
+      "harm_to_beneficials": "low",
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Concentrated neem extract, more effective than neem oil"
+    },
+    {
+      "id": "P12",
+      "name": "Sulphur 80% WP",
+      "type": "chemical",
+      "target_diseases": [
+        "powdery_mildew",
+        "mites",
+        "scab"
+      ],
+      "price_per_kg": 200,
+      "dosage": "2-3 g per liter of water",
+      "frequency": "Every 10-15 days",
+      "environmental_impact": "low",
+      "effectiveness": "high",
+      "safety_interval": "3 days",
+      "harm_to_beneficials": "low",
+      "crops": [
+        "grapes",
+        "mango",
+        "vegetables"
+      ],
+      "warning": "Do not apply when temperature exceeds 35°C"
+    },
+    {
+      "id": "P13",
+      "name": "Chlorothalonil 75% WP",
+      "type": "chemical",
+      "target_diseases": [
+        "early_blight",
+        "late_blight",
+        "leaf_spot",
+        "anthracnose"
+      ],
+      "price_per_kg": 550,
+      "dosage": "2 g per liter of water",
+      "frequency": "Every 7-10 days",
+      "environmental_impact": "medium",
+      "effectiveness": "very_high",
+      "safety_interval": "7 days",
+      "harm_to_beneficials": "medium",
+      "crops": [
+        "tomato",
+        "potato",
+        "vegetables"
+      ],
+      "warning": "Protective fungicide, apply before disease outbreak"
+    },
+    {
+      "id": "P14",
+      "name": "Metarhizium anisopliae",
+      "type": "bio_pesticide",
+      "target_diseases": [
+        "root_grubs",
+        "termites",
+        "borers",
+        "beetles"
+      ],
+      "price_per_kg": 450,
+      "dosage": "5-10 g per liter of water for spray, 2.5kg/acre for soil application",
+      "frequency": "Apply at planting or during pest infestation",
+      "environmental_impact": "very_low",
+      "effectiveness": "medium",
+      "safety_interval": "0 days",
+      "harm_to_beneficials": "very_low",
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Natural fungus that controls soil-dwelling pests"
+    },
+    {
+      "id": "P15",
+      "name": "Pyrethrum Extract",
+      "type": "organic",
+      "target_diseases": [
+        "aphids",
+        "whiteflies",
+        "caterpillars",
+        "beetles"
+      ],
+      "price_per_liter": 700,
+      "dosage": "2-4 ml per liter of water",
+      "frequency": "As needed, every 5-7 days",
+      "environmental_impact": "very_low",
+      "effectiveness": "medium",
+      "safety_interval": "1 day",
+      "harm_to_beneficials": "low",
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Fast-acting, biodegradable insecticide from chrysanthemum"
+    },
+    {
+      "id": "P16",
+      "name": "Propiconazole 25% EC",
+      "type": "chemical",
+      "target_diseases": [
+        "powdery_mildew",
+        "rust",
+        "leaf_spot",
+        "sheath_blight"
+      ],
+      "price_per_liter": 900,
+      "dosage": "1 ml per liter of water",
+      "frequency": "Every 15 days",
+      "environmental_impact": "medium",
+      "effectiveness": "very_high",
+      "safety_interval": "10 days",
+      "harm_to_beneficials": "medium",
+      "crops": [
+        "rice",
+        "wheat",
+        "grapes"
+      ],
+      "warning": "Systemic fungicide, use in rotation with contact fungicides"
+    },
+    {
+      "id": "P17",
+      "name": "Panchagavya",
+      "type": "organic",
+      "target_diseases": [
+        "general_pest_resistance",
+        "disease_prevention"
+      ],
+      "price_per_liter": 100,
+      "dosage": "3% solution (30ml per liter)",
+      "frequency": "Every 15 days as foliar spray",
+      "environmental_impact": "very_low",
+      "effectiveness": "low",
+      "safety_interval": "0 days",
+      "harm_to_beneficials": "very_low",
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Boosts plant immunity, growth promoter, traditional remedy"
+    },
+    {
+      "id": "P18",
+      "name": "Spinosad 45% SC",
+      "type": "bio_pesticide",
+      "target_diseases": [
+        "thrips",
+        "fruit_flies",
+        "caterpillars",
+        "leaf_miners"
+      ],
+      "price_per_liter": 1200,
+      "dosage": "0.3 ml per liter of water",
+      "frequency": "Every 7-10 days",
+      "environmental_impact": "low",
+      "effectiveness": "very_high",
+      "safety_interval": "3 days",
+      "harm_to_beneficials": "low",
+      "crops": [
+        "vegetables",
+        "fruits"
+      ],
+      "additional_benefits": "Derived from natural bacteria, effective against resistant pests"
+    },
+    {
+      "id": "P19",
+      "name": "Bordeaux Mixture",
+      "type": "organic",
+      "target_diseases": [
+        "late_blight",
+        "downy_mildew",
+        "leaf_curl",
+        "bacterial_diseases"
+      ],
+      "price_per_kg": 150,
+      "dosage": "5-10 g per liter (1% solution)",
+      "frequency": "Every 10-15 days",
+      "environmental_impact": "low",
+      "effectiveness": "high",
+      "safety_interval": "5 days",
+      "harm_to_beneficials": "low",
+      "crops": [
+        "tomato",
+        "grapes",
+        "potato",
+        "citrus"
+      ],
+      "preparation": "Mix copper sulphate and lime in equal proportions with water",
+      "warning": "Traditional fungicide, effective but contains copper"
+    },
+    {
+      "id": "P20",
+      "name": "Verticillium lecanii",
+      "type": "bio_fungicide",
+      "target_diseases": [
+        "whiteflies",
+        "aphids",
+        "rust",
+        "powdery_mildew"
+      ],
+      "price_per_kg": 400,
+      "dosage": "5-10 g per liter of water",
+      "frequency": "Every 7-10 days",
+      "environmental_impact": "very_low",
+      "effectiveness": "medium",
+      "safety_interval": "0 days",
+      "harm_to_beneficials": "very_low",
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Dual action - controls both insects and fungal diseases"
     }
   ]
 }

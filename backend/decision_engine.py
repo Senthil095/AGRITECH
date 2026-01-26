@@ -62,7 +62,11 @@ def recommend_pesticides(disease_name: str):
                 "type": pesticide.get("type"),
                 "dosage": pesticide.get("dosage"),
                 "frequency": pesticide.get("frequency"),
-                "environmental_impact": pesticide.get("environmental_impact")
+                "environmental_impact": pesticide.get("environmental_impact"),
+                "effectiveness": pesticide.get("effectiveness"),
+                "harm_to_beneficials": pesticide.get("harm_to_beneficials"),
+                "price_per_kg": pesticide.get("price_per_kg") or pesticide.get("price_per_liter"),
+                "application_method": pesticide.get("application_method", "")
             })
 
     # ✅ Fallback (unknown disease)

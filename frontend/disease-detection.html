@@ -28,6 +28,9 @@
         <li><a href="index.html"><span class="nav-icon">🏠</span> <span data-translate="home">Home</span></a></li>
         <li><a href="disease-detection.html" class="active"><span class="nav-icon">📷</span> <span
               data-translate="diseaseDetection">Disease Detection</span></a></li>
+        <li><a href="disease-risk.html"><span class="nav-icon">⚠️</span> <span data-translate="diseaseRisk">Disease Risk
+              Prediction</span></a></li>
+        <li><a href="pest-risk.html"><span class="nav-icon">🐛</span> <span>Pest Risk Prediction</span></a></li>
         <li><a href="fertilizer.html"><span class="nav-icon">🌱</span> <span
               data-translate="fertilizerRecommendation">Fertilizer Recommendation</span></a></li>
       </ul>
@@ -115,8 +118,25 @@
           <div id="pesticideResults"></div>
         </div>
 
+        <!-- Crop Information Card (Common Diseases) -->
+        <div class="card" id="cropInfoCard" style="display: none; margin-top: 20px;">
+          <h2>📊 <span id="cropInfoTitle">Crop Information</span></h2>
+          <div id="cropInfoContent"></div>
+        </div>
+
         <!-- AI Recommendations Card -->
         <div id="aiRecommendations"></div>
+
+        <!-- Supported Crops Card -->
+        <div class="card info-card" style="margin-top: 20px;">
+          <h3 data-translate="supportedCrops">📊 Supported Crops</h3>
+          <ul>
+            <li data-translate="tomato">Tomato</li>
+            <li data-translate="potato">Potato</li>
+            <li data-translate="pepper">Pepper</li>
+            <li data-translate="andMore">And more coming soon!</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>

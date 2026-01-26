@@ -1,0 +1,457 @@
+{
+    "metadata": {
+        "source": "India Meteorological Department - 30-year climate normals",
+        "description": "Seasonal weather averages for major Indian agricultural regions",
+        "purpose": "Historical comparison for disease risk analysis"
+    },
+    "regions": {
+        "north_india": {
+            "states": [
+                "Punjab",
+                "Haryana",
+                "Uttar Pradesh",
+                "Delhi"
+            ],
+            "months": {
+                "january": {
+                    "avg_temp_c": {
+                        "min": 7,
+                        "max": 21
+                    },
+                    "avg_humidity_percent": 65,
+                    "avg_rainfall_mm": 25
+                },
+                "february": {
+                    "avg_temp_c": {
+                        "min": 10,
+                        "max": 24
+                    },
+                    "avg_humidity_percent": 60,
+                    "avg_rainfall_mm": 20
+                },
+                "march": {
+                    "avg_temp_c": {
+                        "min": 15,
+                        "max": 30
+                    },
+                    "avg_humidity_percent": 55,
+                    "avg_rainfall_mm": 15
+                },
+                "april": {
+                    "avg_temp_c": {
+                        "min": 21,
+                        "max": 36
+                    },
+                    "avg_humidity_percent": 45,
+                    "avg_rainfall_mm": 10
+                },
+                "may": {
+                    "avg_temp_c": {
+                        "min": 25,
+                        "max": 40
+                    },
+                    "avg_humidity_percent": 40,
+                    "avg_rainfall_mm": 20
+                },
+                "june": {
+                    "avg_temp_c": {
+                        "min": 27,
+                        "max": 39
+                    },
+                    "avg_humidity_percent": 55,
+                    "avg_rainfall_mm": 75
+                },
+                "july": {
+                    "avg_temp_c": {
+                        "min": 27,
+                        "max": 35
+                    },
+                    "avg_humidity_percent": 75,
+                    "avg_rainfall_mm": 200
+                },
+                "august": {
+                    "avg_temp_c": {
+                        "min": 26,
+                        "max": 34
+                    },
+                    "avg_humidity_percent": 78,
+                    "avg_rainfall_mm": 180
+                },
+                "september": {
+                    "avg_temp_c": {
+                        "min": 24,
+                        "max": 34
+                    },
+                    "avg_humidity_percent": 70,
+                    "avg_rainfall_mm": 120
+                },
+                "october": {
+                    "avg_temp_c": {
+                        "min": 18,
+                        "max": 33
+                    },
+                    "avg_humidity_percent": 60,
+                    "avg_rainfall_mm": 30
+                },
+                "november": {
+                    "avg_temp_c": {
+                        "min": 12,
+                        "max": 29
+                    },
+                    "avg_humidity_percent": 60,
+                    "avg_rainfall_mm": 10
+                },
+                "december": {
+                    "avg_temp_c": {
+                        "min": 8,
+                        "max": 23
+                    },
+                    "avg_humidity_percent": 65,
+                    "avg_rainfall_mm": 15
+                }
+            }
+        },
+        "south_india": {
+            "states": [
+                "Tamil Nadu",
+                "Karnataka",
+                "Andhra Pradesh",
+                "Telangana",
+                "Kerala"
+            ],
+            "months": {
+                "january": {
+                    "avg_temp_c": {
+                        "min": 19,
+                        "max": 29
+                    },
+                    "avg_humidity_percent": 70,
+                    "avg_rainfall_mm": 20
+                },
+                "february": {
+                    "avg_temp_c": {
+                        "min": 20,
+                        "max": 31
+                    },
+                    "avg_humidity_percent": 68,
+                    "avg_rainfall_mm": 15
+                },
+                "march": {
+                    "avg_temp_c": {
+                        "min": 23,
+                        "max": 33
+                    },
+                    "avg_humidity_percent": 65,
+                    "avg_rainfall_mm": 20
+                },
+                "april": {
+                    "avg_temp_c": {
+                        "min": 25,
+                        "max": 35
+                    },
+                    "avg_humidity_percent": 65,
+                    "avg_rainfall_mm": 50
+                },
+                "may": {
+                    "avg_temp_c": {
+                        "min": 26,
+                        "max": 36
+                    },
+                    "avg_humidity_percent": 65,
+                    "avg_rainfall_mm": 60
+                },
+                "june": {
+                    "avg_temp_c": {
+                        "min": 25,
+                        "max": 34
+                    },
+                    "avg_humidity_percent": 70,
+                    "avg_rainfall_mm": 50
+                },
+                "july": {
+                    "avg_temp_c": {
+                        "min": 24,
+                        "max": 33
+                    },
+                    "avg_humidity_percent": 72,
+                    "avg_rainfall_mm": 60
+                },
+                "august": {
+                    "avg_temp_c": {
+                        "min": 24,
+                        "max": 33
+                    },
+                    "avg_humidity_percent": 72,
+                    "avg_rainfall_mm": 80
+                },
+                "september": {
+                    "avg_temp_c": {
+                        "min": 24,
+                        "max": 32
+                    },
+                    "avg_humidity_percent": 73,
+                    "avg_rainfall_mm": 120
+                },
+                "october": {
+                    "avg_temp_c": {
+                        "min": 23,
+                        "max": 31
+                    },
+                    "avg_humidity_percent": 75,
+                    "avg_rainfall_mm": 180
+                },
+                "november": {
+                    "avg_temp_c": {
+                        "min": 21,
+                        "max": 29
+                    },
+                    "avg_humidity_percent": 75,
+                    "avg_rainfall_mm": 140
+                },
+                "december": {
+                    "avg_temp_c": {
+                        "min": 20,
+                        "max": 28
+                    },
+                    "avg_humidity_percent": 72,
+                    "avg_rainfall_mm": 50
+                }
+            }
+        },
+        "central_india": {
+            "states": [
+                "Madhya Pradesh",
+                "Chhattisgarh",
+                "Maharashtra"
+            ],
+            "months": {
+                "january": {
+                    "avg_temp_c": {
+                        "min": 12,
+                        "max": 28
+                    },
+                    "avg_humidity_percent": 55,
+                    "avg_rainfall_mm": 15
+                },
+                "february": {
+                    "avg_temp_c": {
+                        "min": 15,
+                        "max": 31
+                    },
+                    "avg_humidity_percent": 50,
+                    "avg_rainfall_mm": 10
+                },
+                "march": {
+                    "avg_temp_c": {
+                        "min": 19,
+                        "max": 35
+                    },
+                    "avg_humidity_percent": 45,
+                    "avg_rainfall_mm": 10
+                },
+                "april": {
+                    "avg_temp_c": {
+                        "min": 24,
+                        "max": 39
+                    },
+                    "avg_humidity_percent": 40,
+                    "avg_rainfall_mm": 15
+                },
+                "may": {
+                    "avg_temp_c": {
+                        "min": 27,
+                        "max": 42
+                    },
+                    "avg_humidity_percent": 40,
+                    "avg_rainfall_mm": 30
+                },
+                "june": {
+                    "avg_temp_c": {
+                        "min": 26,
+                        "max": 37
+                    },
+                    "avg_humidity_percent": 60,
+                    "avg_rainfall_mm": 160
+                },
+                "july": {
+                    "avg_temp_c": {
+                        "min": 24,
+                        "max": 32
+                    },
+                    "avg_humidity_percent": 75,
+                    "avg_rainfall_mm": 300
+                },
+                "august": {
+                    "avg_temp_c": {
+                        "min": 23,
+                        "max": 30
+                    },
+                    "avg_humidity_percent": 78,
+                    "avg_rainfall_mm": 280
+                },
+                "september": {
+                    "avg_temp_c": {
+                        "min": 23,
+                        "max": 32
+                    },
+                    "avg_humidity_percent": 72,
+                    "avg_rainfall_mm": 200
+                },
+                "october": {
+                    "avg_temp_c": {
+                        "min": 20,
+                        "max": 33
+                    },
+                    "avg_humidity_percent": 60,
+                    "avg_rainfall_mm": 60
+                },
+                "november": {
+                    "avg_temp_c": {
+                        "min": 15,
+                        "max": 30
+                    },
+                    "avg_humidity_percent": 55,
+                    "avg_rainfall_mm": 20
+                },
+                "december": {
+                    "avg_temp_c": {
+                        "min": 12,
+                        "max": 28
+                    },
+                    "avg_humidity_percent": 55,
+                    "avg_rainfall_mm": 10
+                }
+            }
+        },
+        "east_india": {
+            "states": [
+                "West Bengal",
+                "Bihar",
+                "Odisha",
+                "Jharkhand"
+            ],
+            "months": {
+                "january": {
+                    "avg_temp_c": {
+                        "min": 13,
+                        "max": 27
+                    },
+                    "avg_humidity_percent": 70,
+                    "avg_rainfall_mm": 15
+                },
+                "february": {
+                    "avg_temp_c": {
+                        "min": 16,
+                        "max": 30
+                    },
+                    "avg_humidity_percent": 65,
+                    "avg_rainfall_mm": 20
+                },
+                "march": {
+                    "avg_temp_c": {
+                        "min": 20,
+                        "max": 34
+                    },
+                    "avg_humidity_percent": 60,
+                    "avg_rainfall_mm": 30
+                },
+                "april": {
+                    "avg_temp_c": {
+                        "min": 24,
+                        "max": 36
+                    },
+                    "avg_humidity_percent": 65,
+                    "avg_rainfall_mm": 60
+                },
+                "may": {
+                    "avg_temp_c": {
+                        "min": 26,
+                        "max": 36
+                    },
+                    "avg_humidity_percent": 70,
+                    "avg_rainfall_mm": 120
+                },
+                "june": {
+                    "avg_temp_c": {
+                        "min": 27,
+                        "max": 34
+                    },
+                    "avg_humidity_percent": 80,
+                    "avg_rainfall_mm": 280
+                },
+                "july": {
+                    "avg_temp_c": {
+                        "min": 27,
+                        "max": 32
+                    },
+                    "avg_humidity_percent": 85,
+                    "avg_rainfall_mm": 350
+                },
+                "august": {
+                    "avg_temp_c": {
+                        "min": 27,
+                        "max": 32
+                    },
+                    "avg_humidity_percent": 85,
+                    "avg_rainfall_mm": 320
+                },
+                "september": {
+                    "avg_temp_c": {
+                        "min": 26,
+                        "max": 32
+                    },
+                    "avg_humidity_percent": 83,
+                    "avg_rainfall_mm": 250
+                },
+                "october": {
+                    "avg_temp_c": {
+                        "min": 24,
+                        "max": 32
+                    },
+                    "avg_humidity_percent": 75,
+                    "avg_rainfall_mm": 120
+                },
+                "november": {
+                    "avg_temp_c": {
+                        "min": 18,
+                        "max": 30
+                    },
+                    "avg_humidity_percent": 70,
+                    "avg_rainfall_mm": 20
+                },
+                "december": {
+                    "avg_temp_c": {
+                        "min": 14,
+                        "max": 27
+                    },
+                    "avg_humidity_percent": 70,
+                    "avg_rainfall_mm": 10
+                }
+            }
+        }
+    },
+    "region_mapping": {
+        "punjab": "north_india",
+        "haryana": "north_india",
+        "delhi": "north_india",
+        "uttar pradesh": "north_india",
+        "uttarakhand": "north_india",
+        "tamil nadu": "south_india",
+        "chennai": "south_india",
+        "bangalore": "south_india",
+        "karnataka": "south_india",
+        "andhra pradesh": "south_india",
+        "hyderabad": "south_india",
+        "telangana": "south_india",
+        "kerala": "south_india",
+        "madhya pradesh": "central_india",
+        "maharashtra": "central_india",
+        "mumbai": "central_india",
+        "chhattisgarh": "central_india",
+        "west bengal": "east_india",
+        "kolkata": "east_india",
+        "bihar": "east_india",
+        "odisha": "east_india",
+        "jharkhand": "east_india"
+    }
+}

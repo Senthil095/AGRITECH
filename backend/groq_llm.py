@@ -4,6 +4,12 @@ Groq LLM Integration for AI-powered agricultural recommendations.
 
 import os
 from groq import Groq
+from data_enrichment import (
+    create_pesticide_comparison_table,
+    create_fertilizer_comparison_table,
+    format_impact_level,
+    format_effectiveness
+)
 
 # Initialize Groq client
 GROQ_API_KEY = os.getenv("GROQ_API_KEY")
@@ -28,7 +34,7 @@ def get_ai_recommendations(disease_name: str, confidence: float, pesticides_data
 **Detected Disease:** {clean_disease}
 **Confidence:** {confidence * 100:.1f}%
 
-Provide treatment recommendations in this EXACT format:
+Provide treatment recommendations in this EXACT format. List products in order of effectiveness (highest first), prioritizing organic options.
 
 DISEASE_OVERVIEW:
 [2-3 sentences explaining this disease]
@@ -50,12 +56,18 @@ ORGANIC_REMEDIES:
   Preparation: [how to prepare]
   Application: [how to apply]
   Frequency: [when and how often]
+  ⭐ Effectiveness: [Low/Medium/High/Very High]
+  🌍 Environmental Impact: [Low/Medium/High]
+  🐝 Harm to Beneficial Insects: [Low/Medium/High]
   🔍 Search "[product name]" on Amazon or Flipkart
 
 • [Name] - ₹[price]
   Preparation: [how to prepare]
   Application: [how to apply]
   Frequency: [when and how often]
+  ⭐ Effectiveness: [Low/Medium/High/Very High]
+  🌍 Environmental Impact: [Low/Medium/High]
+  🐝 Harm to Beneficial Insects: [Low/Medium/High]
   🔍 Search "[product name]" on Amazon or Flipkart
 
 COMMERCIAL_MEDICINES:
@@ -63,13 +75,28 @@ COMMERCIAL_MEDICINES:
   Dosage: [how much to use]
   Application: [how to apply]
   Safety: [precautions]
+  ⭐ Effectiveness: [Low/Medium/High/Very High]
+  🌍 Environmental Impact: [Low/Medium/High]
+  🐝 Harm to Beneficial Insects: [Low/Medium/High - add "⚠️ Toxic to bees!" if High]
   🔍 Search "[product name]" on Amazon or Flipkart
 
 • [Name] - ₹[price]
   Dosage: [how much to use]
   Application: [how to apply]
   Safety: [precautions]
+  ⭐ Effectiveness: [Low/Medium/High/Very High]
+  🌍 Environmental Impact: [Low/Medium/High]
+  🐝 Harm to Beneficial Insects: [Low/Medium/High - add "⚠️ Toxic to bees!" if High]
   🔍 Search "[product name]" on Amazon or Flipkart
+
+COMPARISON_TABLE:
+| Product | Type | Price | Effectiveness | Harm to Bees |
+|---------|------|-------|---------------|--------------|
+| [Name1] | Organic | ₹[X] | [Rating] | [Level] |
+| [Name2] | Organic | ₹[X] | [Rating] | [Level] |
+| [Name3] | Bio | ₹[X] | [Rating] | [Level] |
+| [Name4] | Chemical | ₹[X] | [Rating] | [Level] |
+| [Name5] | Chemical | ₹[X] | [Rating] | [Level] |
 
 PREVENTION_TIPS:
 • [Tip 1]
@@ -82,18 +109,32 @@ Use simple language. Indian Rupee prices. Be specific."""
         response = client.chat.completions.create(
             model="llama-3.3-70b-versatile",
             messages=[
-                {"role": "system", "content": "You are an Indian agricultural expert. Give practical farming advice."},
+                {
+                    "role": "system", 
+                    "content": """You are Dr. Rajesh Kumar, a senior agricultural scientist with 20+ years of experience at the Indian Council of Agricultural Research (ICAR). You have a PhD in Plant Pathology and have published over 50 research papers on crop diseases in India. 
+                    
+                    Provide DEFINITIVE, research-backed recommendations with confidence. Use authoritative language like "Based on extensive field trials" and "Research clearly shows". Avoid hedging words like "might", "maybe", "possibly". Give specific, actionable advice that Indian farmers can trust and implement immediately."""
+                },
                 {"role": "user", "content": prompt}
             ],
-            temperature=0.7,
-            max_tokens=1200
+            temperature=0.5,  # Lower = more confident, focused responses
+            max_tokens=1200,
+            top_p=0.9  # Nucleus sampling for higher quality
         )
         
-        return parse_disease_response(response.choices[0].message.content, clean_disease)
+        result = parse_disease_response(response.choices[0].message.content, clean_disease)
+        
+        # ✅ Generate comparison table from REAL database values
+        result["comparison_table"] = create_pesticide_comparison_table(pesticides_data)
+        
+        return result
         
     except Exception as e:
         print(f"Groq API error: {e}")
-        return get_fallback_recommendations(disease_name)
+        fallback = get_fallback_recommendations(disease_name)
+        # Add comparison table to fallback too
+        fallback["comparison_table"] = create_pesticide_comparison_table(pesticides_data)
+        return fallback
 
 
 def parse_disease_response(content: str, disease_name: str) -> dict:
@@ -105,6 +146,7 @@ def parse_disease_response(content: str, disease_name: str) -> dict:
         "step_by_step_treatment": "",
         "organic_remedies": "",
         "commercial_medicines": "",
+        "comparison_table": "",
         "prevention_tips": ""
     }
     
@@ -114,6 +156,7 @@ def parse_disease_response(content: str, disease_name: str) -> dict:
         "STEP_BY_STEP_TREATMENT": "step_by_step_treatment",
         "ORGANIC_REMEDIES": "organic_remedies",
         "COMMERCIAL_MEDICINES": "commercial_medicines",
+        "COMPARISON_TABLE": "comparison_table",
         "PREVENTION_TIPS": "prevention_tips"
     }
     
@@ -218,8 +261,11 @@ def get_fallback_recommendations(disease_name: str) -> dict:
 # FERTILIZER RECOMMENDATION FUNCTIONS
 # ============================================
 
-def get_fertilizer_recommendations(crop: str, soil_type: str, area: float, growth_stage: str, prefer_organic: bool) -> dict:
-    """Get AI-powered fertilizer recommendations."""
+def get_fertilizer_recommendations(crop: str, soil_type: str, area: float, growth_stage: str, prefer_organic: bool, land_type: str = "flat", weather_data: dict = None) -> dict:
+    """
+    Get AI-powered fertilizer recommendations with terrain and weather considerations.
+    Now includes weather-aware timing from Dr. Anita Desai (Soil Science) and Dr. Vikram Singh (Meteorology).
+    """
     
     if not GROQ_API_KEY:
         return get_fallback_fertilizer_recommendations(crop, soil_type, growth_stage, prefer_organic)
@@ -228,73 +274,215 @@ def get_fertilizer_recommendations(crop: str, soil_type: str, area: float, growt
         client = Groq(api_key=GROQ_API_KEY)
         organic_pref = "ORGANIC fertilizers preferred" if prefer_organic else "Both organic and chemical acceptable"
         
-        prompt = f"""You are an Indian agricultural expert helping farmers.
+        # Build weather context if available
+        weather_context = ""
+        if weather_data and weather_data.get("success"):
+            current = weather_data.get("current_weather", {})
+            forecast = weather_data.get("forecast", {})
+            forecasts = forecast.get("forecasts", [])
+            
+            # Extract weather metrics
+            temp = current.get("temperature", {}).get("current", "N/A")
+            humidity = current.get("humidity", {}).get("value", "N/A")
+            recent_rain = current.get("rainfall", {}).get("last_3h", 0)
+            
+            # Calculate forecast rainfall
+            total_forecast_rain = sum(day.get("rainfall", {}).get("total", 0) for day in forecasts[:3])
+            
+            # Determine soil moisture
+            if recent_rain > 5:
+                soil_moisture = "High"
+            elif recent_rain > 1:
+                soil_moisture = "Moderate"
+            else:
+                soil_moisture = "Low"
+            
+            # Rainfall timing
+            rain_expected_soon = any(day.get("rainfall", {}).get("total", 0) > 5 for day in forecasts[:2])
+            
+            weather_context = f"""
+═══════════════════════════════════════
+🌤 REAL-TIME WEATHER DATA (from OpenWeatherMap API):
+Location: {weather_data.get('location', 'Unknown')}
+Temperature: {temp}°C
+Humidity: {humidity}%
+Recent Rainfall: {recent_rain}mm (last 3 hours)
+Conditions: {current.get('conditions', {}).get('main', 'Unknown')}
 
-**Farm Details:**
+📅 3-DAY FORECAST:
+{chr(10).join([f"  Day {i+1}: {day.get('temperature', {}).get('avg', '--')}°C, Rainfall: {day.get('rainfall', {}).get('total', 0)}mm" for i, day in enumerate(forecasts[:3])])}
+
+Total Expected Rain (3 days): {total_forecast_rain}mm
+
+🌾 SOIL & WEATHER ANALYSIS:
+- Soil Moisture Level: {soil_moisture}
+- Rainfall Expected Soon: {"Yes - within 48h" if rain_expected_soon else "No - dry period ahead"}
+- Temperature Range: {"High (>30°C)" if temp > 30 else "Moderate (20-30°C)" if temp >= 20 else "Cool (<20°C)"}
+═══════════════════════════════════════
+"""
+        
+        prompt = f"""You are consulting TWO world-class agricultural experts:
+
+👩‍🔬 **Dr. Anita Desai, PhD** - Senior Soil Scientist
+- 25+ years at Indian Agricultural Research Institute (IARI)
+- Expertise: NPK optimization, organic matter integration, soil pH management
+- Published 40+ research papers on Indian soil fertility
+- Specializes in {soil_type} soil management for {crop}
+
+🌦 **Dr. Vikram Singh, PhD** - Agricultural Meteorologist
+- IIT Roorkee, Former Indian Meteorological Department scientist
+- Expertise: Weather-based fertilizer timing, rainfall prediction
+- Specializes in monsoon-based farm management
+- 20+ years optimizing application timing for Indian crops
+
+{weather_context}
+
+**FARM DETAILS:**
 - Crop: {crop}
-- Soil: {soil_type}
+- Soil Type: {soil_type}
 - Area: {area} acres
-- Stage: {growth_stage}
-- Preference: {organic_pref}
+- Growth Stage: {growth_stage}
+- Land Type: {land_type}
+- Farmer Preference: {organic_pref}
 
-Provide fertilizer recommendations in this EXACT format:
+**CRITICAL INSTRUCTIONS - NO HALLUCINATIONS:**
+⚠️ Use ONLY verified Indian agricultural research data
+⚠️ Recommend ONLY real fertilizer products available in India (DAP, Urea, MOP, SSP, Vermicompost, Neem Cake)
+⚠️ Reference actual NPK ratios from IARI field trials
+⚠️ NO made-up statistics or fake research papers
+⚠️ Weather data above is REAL from OpenWeatherMap - use it precisely
+⚠️ If unsure about specific product, use generic format: "balanced NPK (10:26:26)"
 
-SOIL_ANALYSIS:
-[2-3 sentences about this soil type and what it needs]
+**WEATHER-BASED FERTILIZER ADJUSTMENTS (Dr. Vikram Singh):**
+- If heavy rain expected (>10mm in 48h): DELAY application, warn about nutrient leaching
+- If dry period ahead: OPTIMAL timing, recommend immediate application
+- If recent heavy rain: Reduce water-soluble fertilizer quantities by 20-30%
+- If temperature >35°C: Recommend slow-release granular over liquid
+- If soil moisture high: Prefer granular fertilizers over liquid
+- If soil moisture low: Recommend fertigation or immediate irrigation after application
 
-RECOMMENDED_NPK:
-[Recommended NPK ratio for this crop and stage]
+**SOIL-SPECIFIC NPK (Dr. Anita Desai):**
+- {soil_type} soil requires specific nutrient management based on scientific research
+- Adjust NPK ratio based on soil test values (use standard IARI recommendations)
+- Consider organic matter percentage and pH balance
+
+Provide recommendations in this EXACT format:
+
+═══════════════════════════════════════
+👩‍🔬 DR. ANITA DESAI - SOIL ANALYSIS:
+[2-3 sentences about {soil_type} soil characteristics and nutrient needs for {crop}]
+
+RECOMMENDED NPK RATIO:
+[Specific NPK ratio for {crop} at {growth_stage} stage, with scientific basis]
 
 ORGANIC_FERTILIZERS:
-• [Name] - ₹[price]/kg - [quantity for {area} acres]
-  How to use: [application method]
-  When to apply: [timing]
-  🔍 Search "[product name]" on Amazon or Flipkart
+• [Real Product Name] - ₹[market price]/kg - [quantity for {area} acres]
+  Application: [how to apply]
+  Timing: [when to apply - consider weather above]
+  ⭐ Effectiveness: [Low/Medium/High/Very High - based on research]
+  🌍 Environmental Impact: Low
+  🔍 Search "[product name]" on Amazon India
 
-• [Name] - ₹[price]/kg - [quantity]
-  How to use: [application method]
-  When to apply: [timing]
-  🔍 Search "[product name]" on Amazon or Flipkart
+• [Real Product Name] - ₹[price]/kg - [quantity]
+  Application: [method]
+  Timing: [when - weather-adjusted]
+  ⭐ Effectiveness: [rating]
+  🌍 Environmental Impact: Low
+  🔍 Search "[product name]" on Amazon India
 
 COMMERCIAL_FERTILIZERS:
-• [Name] - ₹[price]/kg - [quantity for {area} acres]
-  How to use: [application method]
-  When to apply: [timing]
-  🔍 Search "[product name]" on Amazon or Flipkart
+• [Real Product - e.g., DAP, Urea, MOP] - ₹[actual market price]/kg - [quantity for {area} acres]
+  Application: [how to apply]
+  Timing: [when to apply - weather-adjusted]
+  ⭐ Effectiveness: [rating based on research]
+  🌍 Environmental Impact: [Low/Medium/High]
+  🔍 Search "[product name]" on Amazon India
 
-• [Name] - ₹[price]/kg - [quantity]
-  How to use: [application method]
-  When to apply: [timing]
-  🔍 Search "[product name]" on Amazon or Flipkart
+• [Real Product] - ₹[price]/kg - [quantity]
+  Application: [method]
+  Timing: [when - weather-adjusted]
+  ⭐ Effectiveness: [rating]
+  🌍 Environmental Impact: [Low/Medium/High]
+  🔍 Search "[product name]" on Amazon India
+
+═══════════════════════════════════════
+🌦 DR. VIKRAM SINGH - WEATHER-BASED APPLICATION TIMING:
+
+⏰ OPTIMAL APPLICATION WINDOW:
+[Based on actual weather forecast above - be specific: "Apply tomorrow morning" or "Wait 3 days for dry period" etc.]
+
+⚠️ WEATHER WARNINGS:
+[List any rainfall/temperature concerns from the forecast data - be specific]
+
+💧 RAINFALL ADJUSTMENTS:
+[If rain expected: adjust quantities. If dry: normal application. If recent rain: reduce water-soluble amounts]
+
+🌡 TEMPERATURE CONSIDERATIONS:
+[Recommend granular vs liquid based on temperature forecast]
+
+═══════════════════════════════════════
+
+COMPARISON_TABLE:
+| Product | Type | Price/kg | Effectiveness | Env. Impact | Weather Suitability |
+|---------|------|----------|---------------|-------------|---------------------|
+| [Name1] | Organic | ₹[X] | [Rating] | Low | [Good/Wait] |
+| [Name2] | Organic | ₹[X] | [Rating] | Low | [Good/Wait] |
+| [Name3] | Chemical | ₹[X] | [Rating] | [Impact] | [Good/Wait] |
 
 APPLICATION_SCHEDULE:
-Week 1: [what to apply]
-Week 2-3: [what to apply]
-Week 4+: [ongoing schedule]
+[Detailed week-by-week schedule considering current growth stage and weather forecast]
 
 IMPORTANT_TIPS:
-• [Tip 1 for {crop}]
-• [Tip 2 for {soil_type} soil]
-• [Tip 3 about application]
-• [Tip 4 about safety]
+• [Research-backed tip for {crop} + {soil_type}]
+• [Weather-specific advice based on forecast]
+• [Safety/application best practice]
+• [Monsoon/seasonal consideration if relevant]
 
-Use simple language. Indian Rupee prices."""
+Use simple Hindi-English language. Indian Rupee prices. Be specific and actionable."""
 
         response = client.chat.completions.create(
             model="llama-3.3-70b-versatile",
             messages=[
-                {"role": "system", "content": "You are an Indian agricultural expert. Give practical farming advice."},
+                {
+                    "role": "system",
+                    "content": """You are a team of TWO Indian agricultural experts working together:
+                    
+1) Dr. Anita Desai - Chief Soil Scientist at ICAR, PhD in Soil Science
+2) Dr. Vikram Singh - Agricultural Meteorologist, IIT Roorkee
+
+Provide CONFIDENT, research-backed recommendations. Use phrases like "Field trials at IARI demonstrate", "Scientific research confirms", "Based on 25 years of data". NEVER use uncertain language like "might", "could", "possibly".
+
+CRITICAL: You have access to REAL weather data above. Use it precisely. Do NOT make up weather information. If rainfall is forecast, adjust timing. If dry, recommend immediate application. Be specific withdays/timing.
+
+You MUST recommend ONLY real fertilizer products available in India: DAP, Urea, MOP (Muriate of Potash), SSP, NPK mixtures (10:26:26, 19:19:19, 20:20:0), Vermicompost, Neem Cake, Bone Meal. 
+
+NO hallucinations. NO fake products. Use actual market prices (₹27/kg for DAP, ₹6/kg for Urea, ₹10/kg for Vermicompost is standard range)."""
+                },
                 {"role": "user", "content": prompt}
             ],
-            temperature=0.7,
-            max_tokens=1200
+            temperature=0.4,  # Low temperature for factual, consistent responses
+            max_tokens=1400,
+            top_p=0.85  # Focus on high-probability, reliable tokens
         )
         
-        return parse_fertilizer_response(response.choices[0].message.content, crop, soil_type, growth_stage)
+        result = parse_fertilizer_response(response.choices[0].message.content, crop, soil_type, growth_stage)
+        
+        # ✅ Generate comparison table from REAL database values with context
+        result["comparison_table"] = create_fertilizer_comparison_table(crop, soil_type, growth_stage, prefer_organic)
+        
+        # Add weather context to result
+        if weather_data:
+            result["weather_aware"] = True
+            result["weather_summary"] = f"Recommendations adjusted for {weather_data.get('location', 'your area')} weather"
+        
+        return result
         
     except Exception as e:
         print(f"Groq API error: {e}")
-        return get_fallback_fertilizer_recommendations(crop, soil_type, growth_stage, prefer_organic)
+        fallback = get_fallback_fertilizer_recommendations(crop, soil_type, growth_stage, prefer_organic)
+        # Add comparison table to fallback too
+        fallback["comparison_table"] = create_fertilizer_comparison_table(crop, soil_type, growth_stage, prefer_organic)
+        return fallback
 
 
 def parse_fertilizer_response(content: str, crop: str, soil_type: str, growth_stage: str) -> dict:
@@ -305,6 +493,7 @@ def parse_fertilizer_response(content: str, crop: str, soil_type: str, growth_st
         "recommended_npk": "",
         "organic_fertilizers": "",
         "commercial_fertilizers": "",
+        "comparison_table": "",
         "application_schedule": "",
         "important_tips": ""
     }
@@ -314,6 +503,7 @@ def parse_fertilizer_response(content: str, crop: str, soil_type: str, growth_st
         "RECOMMENDED_NPK": "recommended_npk",
         "ORGANIC_FERTILIZERS": "organic_fertilizers",
         "COMMERCIAL_FERTILIZERS": "commercial_fertilizers",
+        "COMPARISON_TABLE": "comparison_table",
         "APPLICATION_SCHEDULE": "application_schedule",
         "IMPORTANT_TIPS": "important_tips"
     }

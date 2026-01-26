@@ -1,0 +1,463 @@
+{
+  "success": true,
+  "timestamp": "2026-01-24T13:59:30.006551",
+  "crop": "Tomato",
+  "growth_stage": "vegetative",
+  "land_type": "flat",
+  "overall_risk_level": "high",
+  "overall_risk_score": 100,
+  "weather_summary": {
+    "current": {
+      "temperature": 26.4,
+      "humidity": 73,
+      "rainfall_3h": 0
+    },
+    "forecast_risk": {
+      "days_analyzed": 5,
+      "high_humidity_days": 0,
+      "max_humidity_percent": 76,
+      "total_rainfall_mm": 0.9,
+      "avg_temperature": 25.4
+    }
+  },
+  "disease_risks": [
+    {
+      "disease": "Wilt",
+      "disease_key": "wilt",
+      "risk_score": 100,
+      "risk_level": "high",
+      "severity": "critical",
+      "onset_days": 7,
+      "symptoms": [
+        "Yellowing and wilting of leaves",
+        "Brown vascular discoloration",
+        "Plant death"
+      ],
+      "risk_factors": [
+        "Temperature (26.4\u00b0C) is optimal for wilt",
+        "Humidity (73%) favors disease development",
+        "Current growth stage is susceptible to wilt"
+      ]
+    },
+    {
+      "disease": "Leaf Curl",
+      "disease_key": "leaf_curl",
+      "risk_score": 90,
+      "risk_level": "high",
+      "severity": "high",
+      "onset_days": 10,
+      "symptoms": [
+        "Upward curling of leaves",
+        "Stunted growth",
+        "Reduced fruit set"
+      ],
+      "risk_factors": [
+        "Humidity (73%) favors disease development",
+        "Current growth stage is susceptible to leaf curl"
+      ]
+    },
+    {
+      "disease": "Powdery Mildew",
+      "disease_key": "powdery_mildew",
+      "risk_score": 80,
+      "risk_level": "high",
+      "severity": "medium",
+      "onset_days": 5,
+      "symptoms": [
+        "White powdery spots on leaves",
+        "Leaf curling",
+        "Reduced yield"
+      ],
+      "risk_factors": [
+        "Temperature (26.4\u00b0C) is optimal for powdery mildew",
+        "Humidity (73%) favors disease development",
+        "Current growth stage is susceptible to powdery mildew"
+      ]
+    },
+    {
+      "disease": "Early Blight",
+      "disease_key": "early_blight",
+      "risk_score": 72,
+      "risk_level": "high",
+      "severity": "high",
+      "onset_days": 3,
+      "symptoms": [
+        "Brown spots with concentric rings on lower leaves",
+        "Yellowing around spots",
+        "Leaf drop"
+      ],
+      "risk_factors": [
+        "Temperature (26.4\u00b0C) is optimal for early blight",
+        "Current growth stage is susceptible to early blight"
+      ]
+    },
+    {
+      "disease": "Late Blight",
+      "disease_key": "late_blight",
+      "risk_score": 45,
+      "risk_level": "medium",
+      "severity": "critical",
+      "onset_days": 2,
+      "symptoms": [
+        "Water-soaked lesions on leaves",
+        "White fungal growth under leaves",
+        "Rapid plant death"
+      ],
+      "risk_factors": [
+        "Current growth stage is susceptible to late blight"
+      ]
+    }
+  ],
+  "alerts": [
+    {
+      "type": "disease_risk",
+      "severity": "high",
+      "title": "\u26a0\ufe0f Wilt Risk Alert",
+      "message": "High risk of Wilt in Tomato within next 7 days due to current weather conditions.",
+      "crop": "Tomato",
+      "disease": "Wilt",
+      "probability": 100,
+      "time_window": "Next 7 days",
+      "action_required": true,
+      "risk_factors": [
+        "Temperature (26.4\u00b0C) is optimal for wilt",
+        "Humidity (73%) favors disease development",
+        "Current growth stage is susceptible to wilt"
+      ]
+    },
+    {
+      "type": "disease_risk",
+      "severity": "high",
+      "title": "\u26a0\ufe0f Leaf Curl Risk Alert",
+      "message": "High risk of Leaf Curl in Tomato within next 10 days due to current weather conditions.",
+      "crop": "Tomato",
+      "disease": "Leaf Curl",
+      "probability": 90,
+      "time_window": "Next 10 days",
+      "action_required": true,
+      "risk_factors": [
+        "Humidity (73%) favors disease development",
+        "Current growth stage is susceptible to leaf curl"
+      ]
+    },
+    {
+      "type": "disease_risk",
+      "severity": "high",
+      "title": "\u26a0\ufe0f Powdery Mildew Risk Alert",
+      "message": "High risk of Powdery Mildew in Tomato within next 5 days due to current weather conditions.",
+      "crop": "Tomato",
+      "disease": "Powdery Mildew",
+      "probability": 80,
+      "time_window": "Next 5 days",
+      "action_required": true,
+      "risk_factors": [
+        "Temperature (26.4\u00b0C) is optimal for powdery mildew",
+        "Humidity (73%) favors disease development",
+        "Current growth stage is susceptible to powdery mildew"
+      ]
+    }
+  ],
+  "preventive_measures": {
+    "immediate_actions": [],
+    "preventive_sprays": [
+      {
+        "disease": "Wilt",
+        "action": "Apply Trichoderma viride to soil (2.5kg/acre)",
+        "timing": "At transplanting",
+        "type": "organic",
+        "priority": 1
+      },
+      {
+        "disease": "Wilt",
+        "action": "Soil solarization",
+        "timing": "Before planting (summer)",
+        "type": "organic",
+        "priority": 2
+      },
+      {
+        "disease": "Wilt",
+        "action": "Drench Carbendazim (1g/L) at root zone",
+        "timing": "At transplanting",
+        "type": "chemical",
+        "priority": 3,
+        "note": "Alternative option"
+      },
+      {
+        "disease": "Leaf Curl",
+        "action": "Yellow sticky traps for whiteflies",
+        "timing": "From transplanting",
+        "type": "organic",
+        "priority": 1
+      },
+      {
+        "disease": "Leaf Curl",
+        "action": "Spray neem oil (3ml/L)",
+        "timing": "Every 7 days",
+        "type": "organic",
+        "priority": 2
+      },
+      {
+        "disease": "Leaf Curl",
+        "action": "Spray Imidacloprid (0.5ml/L) for vector control",
+        "timing": "Seedling and vegetative stage",
+        "type": "chemical",
+        "priority": 3,
+        "note": "Alternative option"
+      },
+      {
+        "disease": "Powdery Mildew",
+        "action": "Spray milk solution (1:9 with water)",
+        "timing": "Weekly",
+        "type": "organic",
+        "priority": 1
+      },
+      {
+        "disease": "Powdery Mildew",
+        "action": "Apply sulfur dust (3g/L)",
+        "timing": "Every 10-15 days",
+        "type": "organic",
+        "priority": 2
+      },
+      {
+        "disease": "Powdery Mildew",
+        "action": "Apply Carbendazim (1g/L)",
+        "timing": "Every 10-15 days",
+        "type": "chemical",
+        "priority": 3,
+        "note": "Alternative option"
+      }
+    ],
+    "cultural_practices": [
+      "Proper plant spacing for air circulation",
+      "Avoid overhead irrigation during disease-prone periods",
+      "Remove and destroy crop residues",
+      "Balanced fertilizer application (avoid excess nitrogen)"
+    ],
+    "monitoring_points": [
+      "Check lower leaves daily for early symptoms",
+      "Monitor weather forecasts regularly",
+      "Inspect plants after rainfall",
+      "Look for unusual spots, wilting, or color changes"
+    ]
+  },
+  "application_timing": {
+    "status": "avoid",
+    "can_apply": false,
+    "message": "Postpone application due to weather",
+    "optimal_time": "Early morning (6-9 AM) or evening (4-6 PM)",
+    "current_conditions": {
+      "temperature": 26.4,
+      "humidity": 73,
+      "wind_speed": 20.4
+    },
+    "warnings": [
+      "\u26a0\ufe0f Wind too high (20.4 km/h) - avoid spraying"
+    ],
+    "recommendations": []
+  },
+  "general_recommendations": [
+    "\ud83d\udea8 Implement preventive measures immediately",
+    "Apply recommended preventive sprays within 24-48 hours",
+    "Increase field monitoring to daily",
+    "Prepare drainage systems for potential rain",
+    "Remove any infected plant material promptly",
+    "\ud83c\udf3f Organic methods are prioritized in recommendations"
+  ],
+  "location": "600001",
+  "weather_data": {
+    "success": true,
+    "location": "Chennai",
+    "current_weather": {
+      "success": true,
+      "location": "Chennai",
+      "coordinates": {
+        "lat": 13.0914,
+        "lon": 80.2828
+      },
+      "timestamp": "2026-01-24T13:57:34.293391",
+      "temperature": {
+        "current": 26.4,
+        "feels_like": 26.4,
+        "min": 25.6,
+        "max": 26.6,
+        "unit": "celsius"
+      },
+      "humidity": {
+        "value": 73,
+        "unit": "percent"
+      },
+      "wind": {
+        "speed": 20.4,
+        "unit": "km/h"
+      },
+      "conditions": {
+        "main": "Mist",
+        "description": "mist",
+        "icon": "50d"
+      },
+      "rainfall": {
+        "last_1h": 0,
+        "last_3h": 0,
+        "unit": "mm"
+      },
+      "clouds": {
+        "coverage": 75,
+        "unit": "percent"
+      }
+    },
+    "forecast": {
+      "success": true,
+      "location": "Chennai",
+      "coordinates": {
+        "lat": 13.0914,
+        "lon": 80.2828
+      },
+      "timestamp": "2026-01-24T13:57:34.983833",
+      "days_requested": 5,
+      "forecasts": [
+        {
+          "date": "2026-01-24",
+          "day_name": "Saturday",
+          "temperature": {
+            "min": 24.6,
+            "max": 26.4,
+            "avg": 25.4,
+            "unit": "celsius"
+          },
+          "humidity": {
+            "min": 73,
+            "max": 79,
+            "avg": 76,
+            "unit": "percent"
+          },
+          "rainfall": {
+            "total": 0.9,
+            "unit": "mm"
+          },
+          "wind": {
+            "avg_speed": 22.6,
+            "max_speed": 26.5,
+            "unit": "km/h"
+          },
+          "conditions": "Clouds"
+        },
+        {
+          "date": "2026-01-25",
+          "day_name": "Sunday",
+          "temperature": {
+            "min": 24.5,
+            "max": 27.2,
+            "avg": 25.6,
+            "unit": "celsius"
+          },
+          "humidity": {
+            "min": 64,
+            "max": 76,
+            "avg": 72,
+            "unit": "percent"
+          },
+          "rainfall": {
+            "total": 0,
+            "unit": "mm"
+          },
+          "wind": {
+            "avg_speed": 18.2,
+            "max_speed": 23.0,
+            "unit": "km/h"
+          },
+          "conditions": "Clouds"
+        },
+        {
+          "date": "2026-01-26",
+          "day_name": "Monday",
+          "temperature": {
+            "min": 24.3,
+            "max": 27.4,
+            "avg": 25.7,
+            "unit": "celsius"
+          },
+          "humidity": {
+            "min": 57,
+            "max": 75,
+            "avg": 67,
+            "unit": "percent"
+          },
+          "rainfall": {
+            "total": 0,
+            "unit": "mm"
+          },
+          "wind": {
+            "avg_speed": 15.5,
+            "max_speed": 19.4,
+            "unit": "km/h"
+          },
+          "conditions": "Clouds"
+        },
+        {
+          "date": "2026-01-27",
+          "day_name": "Tuesday",
+          "temperature": {
+            "min": 23.8,
+            "max": 27.0,
+            "avg": 25.4,
+            "unit": "celsius"
+          },
+          "humidity": {
+            "min": 58,
+            "max": 71,
+            "avg": 65,
+            "unit": "percent"
+          },
+          "rainfall": {
+            "total": 0,
+            "unit": "mm"
+          },
+          "wind": {
+            "avg_speed": 14.1,
+            "max_speed": 18.8,
+            "unit": "km/h"
+          },
+          "conditions": "Clouds"
+        },
+        {
+          "date": "2026-01-28",
+          "day_name": "Wednesday",
+          "temperature": {
+            "min": 23.3,
+            "max": 26.8,
+            "avg": 24.9,
+            "unit": "celsius"
+          },
+          "humidity": {
+            "min": 58,
+            "max": 72,
+            "avg": 66,
+            "unit": "percent"
+          },
+          "rainfall": {
+            "total": 0,
+            "unit": "mm"
+          },
+          "wind": {
+            "avg_speed": 11.6,
+            "max_speed": 15.7,
+            "unit": "km/h"
+          },
+          "conditions": "Clouds"
+        }
+      ]
+    },
+    "risk_analysis": {
+      "days_analyzed": 5,
+      "high_humidity_days": 0,
+      "max_humidity_percent": 76,
+      "total_rainfall_mm": 0.9,
+      "rain_days": 1,
+      "average_temperature": 25.4,
+      "overall_disease_risk": "low",
+      "risk_factors": [
+        "Weather conditions are favorable - maintain routine monitoring"
+      ]
+    }
+  }
+}

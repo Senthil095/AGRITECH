@@ -1,54 +1,546 @@
 {
   "crops": {
     "rice": {
-      "growth_stages": ["seedling", "tillering", "panicle_initiation", "flowering", "milking"],
+      "growth_stages": [
+        "seedling",
+        "tillering",
+        "panicle_initiation",
+        "flowering",
+        "milking",
+        "ripening"
+      ],
       "nutrient_requirements": {
-        "N": {"min": 80, "max": 120, "unit": "kg/acre"},
-        "P": {"min": 30, "max": 50, "unit": "kg/acre"},
-        "K": {"min": 30, "max": 60, "unit": "kg/acre"}
+        "N": {
+          "min": 80,
+          "max": 120,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 30,
+          "max": 50,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 30,
+          "max": 60,
+          "unit": "kg/acre"
+        }
       },
-      "common_diseases": ["rice_blast", "brown_spot", "bacterial_blight"],
-      "soil_preference": ["clay", "loamy"]
+      "common_diseases": [
+        "rice_blast",
+        "brown_spot",
+        "bacterial_blight",
+        "sheath_blight"
+      ],
+      "soil_preference": [
+        "clay",
+        "loamy"
+      ],
+      "optimal_ph": {
+        "min": 5.5,
+        "max": 7.0
+      },
+      "sowing_season": [
+        "Kharif",
+        "Rabi"
+      ],
+      "water_requirement": "high"
     },
     "tomato": {
-      "growth_stages": ["seedling", "vegetative", "flowering", "fruiting", "ripening"],
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "flowering",
+        "fruiting",
+        "ripening"
+      ],
       "nutrient_requirements": {
-        "N": {"min": 60, "max": 100, "unit": "kg/acre"},
-        "P": {"min": 40, "max": 70, "unit": "kg/acre"},
-        "K": {"min": 80, "max": 120, "unit": "kg/acre"}
+        "N": {
+          "min": 60,
+          "max": 100,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 40,
+          "max": 70,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 80,
+          "max": 120,
+          "unit": "kg/acre"
+        }
       },
-      "common_diseases": ["early_blight", "late_blight", "bacterial_spot", "leaf_mold"],
-      "soil_preference": ["loamy", "sandy_loam"]
-    },
-    "maize": {
-      "growth_stages": ["emergence", "vegetative", "tasseling", "silking", "dough"],
-      "nutrient_requirements": {
-        "N": {"min": 100, "max": 150, "unit": "kg/acre"},
-        "P": {"min": 35, "max": 60, "unit": "kg/acre"},
-        "K": {"min": 40, "max": 80, "unit": "kg/acre"}
+      "common_diseases": [
+        "early_blight",
+        "late_blight",
+        "bacterial_spot",
+        "leaf_mold",
+        "septoria_leaf_spot"
+      ],
+      "soil_preference": [
+        "loamy",
+        "sandy_loam"
+      ],
+      "optimal_ph": {
+        "min": 6.0,
+        "max": 7.0
       },
-      "common_diseases": ["maize_rust", "northern_leaf_blight", "gray_leaf_spot"],
-      "soil_preference": ["loamy", "well_drained"]
-    },
-    "cotton": {
-      "growth_stages": ["seedling", "square_formation", "flowering", "boll_development", "maturation"],
-      "nutrient_requirements": {
-        "N": {"min": 50, "max": 90, "unit": "kg/acre"},
-        "P": {"min": 25, "max": 45, "unit": "kg/acre"},
-        "K": {"min": 50, "max": 80, "unit": "kg/acre"}
-      },
-      "common_diseases": ["boll_rot", "verticillium_wilt", "bacterial_blight"],
-      "soil_preference": ["clay_loam", "black_cotton"]
+      "sowing_season": [
+        "Rabi",
+        "Summer"
+      ],
+      "water_requirement": "medium"
     },
     "potato": {
-      "growth_stages": ["sprouting", "vegetative", "tuber_initiation", "bulking", "maturation"],
+      "growth_stages": [
+        "sprouting",
+        "vegetative",
+        "tuber_initiation",
+        "tuber_bulking",
+        "maturation"
+      ],
       "nutrient_requirements": {
-        "N": {"min": 70, "max": 110, "unit": "kg/acre"},
-        "P": {"min": 40, "max": 65, "unit": "kg/acre"},
-        "K": {"min": 100, "max": 150, "unit": "kg/acre"}
+        "N": {
+          "min": 70,
+          "max": 110,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 40,
+          "max": 65,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 100,
+          "max": 150,
+          "unit": "kg/acre"
+        }
       },
-      "common_diseases": ["late_blight", "early_blight", "common_scab", "black_leg"],
-      "soil_preference": ["sandy_loam", "loamy"]
+      "common_diseases": [
+        "late_blight",
+        "early_blight",
+        "common_scab",
+        "black_leg"
+      ],
+      "soil_preference": [
+        "sandy_loam",
+        "loamy"
+      ],
+      "optimal_ph": {
+        "min": 5.5,
+        "max": 6.5
+      },
+      "sowing_season": [
+        "Rabi"
+      ],
+      "water_requirement": "medium"
+    },
+    "maize": {
+      "growth_stages": [
+        "emergence",
+        "vegetative",
+        "tasseling",
+        "silking",
+        "dough",
+        "maturity"
+      ],
+      "nutrient_requirements": {
+        "N": {
+          "min": 100,
+          "max": 150,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 35,
+          "max": 60,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 40,
+          "max": 80,
+          "unit": "kg/acre"
+        }
+      },
+      "common_diseases": [
+        "maize_rust",
+        "northern_leaf_blight",
+        "gray_leaf_spot",
+        "downy_mildew"
+      ],
+      "soil_preference": [
+        "loamy",
+        "well_drained"
+      ],
+      "optimal_ph": {
+        "min": 5.8,
+        "max": 7.0
+      },
+      "sowing_season": [
+        "Kharif",
+        "Rabi"
+      ],
+      "water_requirement": "medium"
+    },
+    "cotton": {
+      "growth_stages": [
+        "seedling",
+        "square_formation",
+        "flowering",
+        "boll_development",
+        "maturation"
+      ],
+      "nutrient_requirements": {
+        "N": {
+          "min": 50,
+          "max": 90,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 25,
+          "max": 45,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 50,
+          "max": 80,
+          "unit": "kg/acre"
+        }
+      },
+      "common_diseases": [
+        "boll_rot",
+        "verticillium_wilt",
+        "bacterial_blight",
+        "cotton_leaf_curl"
+      ],
+      "soil_preference": [
+        "clay_loam",
+        "black_cotton"
+      ],
+      "optimal_ph": {
+        "min": 6.0,
+        "max": 7.5
+      },
+      "sowing_season": [
+        "Kharif"
+      ],
+      "water_requirement": "medium"
+    },
+    "wheat": {
+      "growth_stages": [
+        "germination",
+        "tillering",
+        "stem_elongation",
+        "heading",
+        "flowering",
+        "grain_filling",
+        "ripening"
+      ],
+      "nutrient_requirements": {
+        "N": {
+          "min": 80,
+          "max": 120,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 40,
+          "max": 60,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 30,
+          "max": 50,
+          "unit": "kg/acre"
+        }
+      },
+      "common_diseases": [
+        "rust",
+        "powdery_mildew",
+        "smut",
+        "leaf_blight"
+      ],
+      "soil_preference": [
+        "loamy",
+        "clay_loam"
+      ],
+      "optimal_ph": {
+        "min": 6.0,
+        "max": 7.5
+      },
+      "sowing_season": [
+        "Rabi"
+      ],
+      "water_requirement": "medium"
+    },
+    "pepper": {
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "flowering",
+        "fruiting",
+        "ripening"
+      ],
+      "nutrient_requirements": {
+        "N": {
+          "min": 50,
+          "max": 80,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 30,
+          "max": 50,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 60,
+          "max": 100,
+          "unit": "kg/acre"
+        }
+      },
+      "common_diseases": [
+        "bacterial_spot",
+        "leaf_curl",
+        "anthracnose",
+        "powdery_mildew"
+      ],
+      "soil_preference": [
+        "loamy",
+        "sandy_loam"
+      ],
+      "optimal_ph": {
+        "min": 6.0,
+        "max": 6.8
+      },
+      "sowing_season": [
+        "Kharif",
+        "Rabi"
+      ],
+      "water_requirement": "medium"
+    },
+    "onion": {
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "bulb_initiation",
+        "bulb_development",
+        "maturity"
+      ],
+      "nutrient_requirements": {
+        "N": {
+          "min": 60,
+          "max": 100,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 30,
+          "max": 50,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 50,
+          "max": 80,
+          "unit": "kg/acre"
+        }
+      },
+      "common_diseases": [
+        "purple_blotch",
+        "downy_mildew",
+        "basal_rot",
+        "thrips"
+      ],
+      "soil_preference": [
+        "sandy_loam",
+        "loamy"
+      ],
+      "optimal_ph": {
+        "min": 6.0,
+        "max": 7.0
+      },
+      "sowing_season": [
+        "Kharif",
+        "Rabi"
+      ],
+      "water_requirement": "medium"
+    },
+    "cabbage": {
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "head_formation",
+        "head_maturity"
+      ],
+      "nutrient_requirements": {
+        "N": {
+          "min": 80,
+          "max": 120,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 40,
+          "max": 60,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 60,
+          "max": 90,
+          "unit": "kg/acre"
+        }
+      },
+      "common_diseases": [
+        "black_rot",
+        "club_root",
+        "downy_mildew",
+        "caterpillar_damage"
+      ],
+      "soil_preference": [
+        "loamy",
+        "clay_loam"
+      ],
+      "optimal_ph": {
+        "min": 6.0,
+        "max": 7.5
+      },
+      "sowing_season": [
+        "Rabi"
+      ],
+      "water_requirement": "high"
+    },
+    "sugarcane": {
+      "growth_stages": [
+        "germination",
+        "tillering",
+        "grand_growth",
+        "maturation"
+      ],
+      "nutrient_requirements": {
+        "N": {
+          "min": 120,
+          "max": 180,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 50,
+          "max": 80,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 60,
+          "max": 100,
+          "unit": "kg/acre"
+        }
+      },
+      "common_diseases": [
+        "red_rot",
+        "smut",
+        "wilt",
+        "rust"
+      ],
+      "soil_preference": [
+        "loamy",
+        "clay_loam"
+      ],
+      "optimal_ph": {
+        "min": 6.0,
+        "max": 7.5
+      },
+      "sowing_season": [
+        "Kharif",
+        "Spring"
+      ],
+      "water_requirement": "very_high"
+    },
+    "brinjal": {
+      "growth_stages": [
+        "seedling",
+        "vegetative",
+        "flowering",
+        "fruiting",
+        "harvest"
+      ],
+      "nutrient_requirements": {
+        "N": {
+          "min": 60,
+          "max": 100,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 40,
+          "max": 60,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 60,
+          "max": 90,
+          "unit": "kg/acre"
+        }
+      },
+      "common_diseases": [
+        "bacterial_wilt",
+        "little_leaf",
+        "damping_off",
+        "fruit_borer"
+      ],
+      "soil_preference": [
+        "loamy",
+        "sandy_loam"
+      ],
+      "optimal_ph": {
+        "min": 5.5,
+        "max": 6.5
+      },
+      "sowing_season": [
+        "Kharif",
+        "Rabi",
+        "Summer"
+      ],
+      "water_requirement": "medium"
+    },
+    "groundnut": {
+      "growth_stages": [
+        "germination",
+        "vegetative",
+        "flowering",
+        "pegging",
+        "pod_development",
+        "maturation"
+      ],
+      "nutrient_requirements": {
+        "N": {
+          "min": 15,
+          "max": 25,
+          "unit": "kg/acre"
+        },
+        "P": {
+          "min": 40,
+          "max": 60,
+          "unit": "kg/acre"
+        },
+        "K": {
+          "min": 50,
+          "max": 80,
+          "unit": "kg/acre"
+        }
+      },
+      "common_diseases": [
+        "leaf_spot",
+        "rust",
+        "collar_rot",
+        "tikka_disease"
+      ],
+      "soil_preference": [
+        "sandy_loam",
+        "red_soil"
+      ],
+      "optimal_ph": {
+        "min": 6.0,
+        "max": 6.5
+      },
+      "sowing_season": [
+        "Kharif",
+        "Summer"
+      ],
+      "water_requirement": "medium",
+      "special_note": "Legume crop, fixes nitrogen, requires less N fertilizer"
     }
   }
 }

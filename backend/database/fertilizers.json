@@ -4,76 +4,421 @@
       "id": "F1",
       "name": "Farm Yard Manure (FYM)",
       "type": "organic",
-      "NPK_composition": {"N": 0.5, "P": 0.2, "K": 0.5},
+      "NPK_composition": {
+        "N": 0.5,
+        "P": 0.2,
+        "K": 0.5
+      },
       "price_per_kg": 2.5,
       "application_rate": "2-3 tons/acre",
       "environmental_impact": "low",
       "effectiveness": "medium",
-      "best_for_stages": ["all"],
-      "crops": ["rice", "tomato", "maize", "cotton", "potato"]
+      "best_for_stages": [
+        "all"
+      ],
+      "crops": [
+        "rice",
+        "tomato",
+        "maize",
+        "cotton",
+        "potato"
+      ],
+      "additional_benefits": "Improves soil structure and water retention"
     },
     {
       "id": "F2",
       "name": "Vermicompost",
       "type": "organic",
-      "NPK_composition": {"N": 1.5, "P": 0.7, "K": 1.2},
+      "NPK_composition": {
+        "N": 1.5,
+        "P": 0.7,
+        "K": 1.2
+      },
       "price_per_kg": 8.0,
       "application_rate": "1-1.5 tons/acre",
       "environmental_impact": "very_low",
       "effectiveness": "high",
-      "best_for_stages": ["vegetative", "flowering"],
-      "crops": ["tomato", "potato"]
+      "best_for_stages": [
+        "vegetative",
+        "flowering"
+      ],
+      "crops": [
+        "tomato",
+        "potato",
+        "vegetables"
+      ],
+      "additional_benefits": "Enriched with beneficial microorganisms"
     },
     {
       "id": "F3",
-      "name": "Urea",
+      "name": "Urea (46-0-0)",
       "type": "chemical",
-      "NPK_composition": {"N": 46, "P": 0, "K": 0},
+      "NPK_composition": {
+        "N": 46,
+        "P": 0,
+        "K": 0
+      },
       "price_per_kg": 12.0,
       "application_rate": "50-100 kg/acre",
       "environmental_impact": "high",
       "effectiveness": "very_high",
-      "best_for_stages": ["vegetative", "tillering"],
-      "crops": ["rice", "maize", "cotton"],
-      "warning": "Overuse can cause soil acidification"
+      "best_for_stages": [
+        "vegetative",
+        "tillering"
+      ],
+      "crops": [
+        "rice",
+        "maize",
+        "cotton",
+        "wheat"
+      ],
+      "warning": "Overuse can cause soil acidification. Apply in split doses"
     },
     {
       "id": "F4",
-      "name": "DAP (Di-Ammonium Phosphate)",
+      "name": "DAP (Di-Ammonium Phosphate) 18-46-0",
       "type": "chemical",
-      "NPK_composition": {"N": 18, "P": 46, "K": 0},
+      "NPK_composition": {
+        "N": 18,
+        "P": 46,
+        "K": 0
+      },
       "price_per_kg": 35.0,
       "application_rate": "50-80 kg/acre",
       "environmental_impact": "medium",
       "effectiveness": "very_high",
-      "best_for_stages": ["early_growth", "root_development"],
-      "crops": ["all"],
+      "best_for_stages": [
+        "planting",
+        "root_development"
+      ],
+      "crops": [
+        "all"
+      ],
       "warning": "Use with organic matter to reduce phosphorus fixation"
     },
     {
       "id": "F5",
-      "name": "Muriate of Potash (MOP)",
+      "name": "Muriate of Potash (MOP) 0-0-60",
       "type": "chemical",
-      "NPK_composition": {"N": 0, "P": 0, "K": 60},
+      "NPK_composition": {
+        "N": 0,
+        "P": 0,
+        "K": 60
+      },
       "price_per_kg": 25.0,
       "application_rate": "30-50 kg/acre",
       "environmental_impact": "medium",
       "effectiveness": "very_high",
-      "best_for_stages": ["flowering", "fruiting"],
-      "crops": ["tomato", "potato", "cotton"]
+      "best_for_stages": [
+        "flowering",
+        "fruiting"
+      ],
+      "crops": [
+        "tomato",
+        "potato",
+        "cotton",
+        "fruits"
+      ],
+      "additional_benefits": "Improves fruit quality and shelf life"
     },
     {
       "id": "F6",
       "name": "Neem Cake",
       "type": "organic",
-      "NPK_composition": {"N": 4, "P": 1, "K": 2},
+      "NPK_composition": {
+        "N": 4,
+        "P": 1,
+        "K": 2
+      },
       "price_per_kg": 15.0,
       "application_rate": "200-300 kg/acre",
       "environmental_impact": "low",
       "effectiveness": "medium",
-      "best_for_stages": ["all"],
-      "crops": ["all"],
-      "additional_benefits": "Acts as natural pesticide"
+      "best_for_stages": [
+        "all"
+      ],
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Acts as natural pesticide and nematicide"
+    },
+    {
+      "id": "F7",
+      "name": "NPK 19-19-19 (All Purpose)",
+      "type": "chemical",
+      "NPK_composition": {
+        "N": 19,
+        "P": 19,
+        "K": 19
+      },
+      "price_per_kg": 45.0,
+      "application_rate": "40-60 kg/acre",
+      "environmental_impact": "medium",
+      "effectiveness": "very_high",
+      "best_for_stages": [
+        "all"
+      ],
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Balanced formula suitable for most crops and stages"
+    },
+    {
+      "id": "F8",
+      "name": "NPK 20-20-0-13 (with Sulphur)",
+      "type": "chemical",
+      "NPK_composition": {
+        "N": 20,
+        "P": 20,
+        "K": 0,
+        "S": 13
+      },
+      "price_per_kg": 38.0,
+      "application_rate": "50-70 kg/acre",
+      "environmental_impact": "medium",
+      "effectiveness": "very_high",
+      "best_for_stages": [
+        "vegetative",
+        "early_growth"
+      ],
+      "crops": [
+        "oilseeds",
+        "pulses",
+        "vegetables"
+      ],
+      "additional_benefits": "Sulphur enhances oil content in oilseeds"
+    },
+    {
+      "id": "F9",
+      "name": "NPK 12-32-16 (High Phosphorus)",
+      "type": "chemical",
+      "NPK_composition": {
+        "N": 12,
+        "P": 32,
+        "K": 16
+      },
+      "price_per_kg": 42.0,
+      "application_rate": "40-60 kg/acre",
+      "environmental_impact": "medium",
+      "effectiveness": "very_high",
+      "best_for_stages": [
+        "planting",
+        "flowering"
+      ],
+      "crops": [
+        "tomato",
+        "potato",
+        "flowers"
+      ],
+      "additional_benefits": "Promotes root development and flowering"
+    },
+    {
+      "id": "F10",
+      "name": "SSP (Single Super Phosphate) 0-16-0-11",
+      "type": "chemical",
+      "NPK_composition": {
+        "N": 0,
+        "P": 16,
+        "K": 0,
+        "S": 11
+      },
+      "price_per_kg": 8.0,
+      "application_rate": "100-150 kg/acre",
+      "environmental_impact": "low",
+      "effectiveness": "high",
+      "best_for_stages": [
+        "planting",
+        "root_development"
+      ],
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Cost-effective phosphorus source with calcium and sulphur"
+    },
+    {
+      "id": "F11",
+      "name": "Bone Meal",
+      "type": "organic",
+      "NPK_composition": {
+        "N": 3,
+        "P": 15,
+        "K": 0
+      },
+      "price_per_kg": 30.0,
+      "application_rate": "50-75 kg/acre",
+      "environmental_impact": "very_low",
+      "effectiveness": "medium",
+      "best_for_stages": [
+        "flowering",
+        "fruiting"
+      ],
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Slow-release phosphorus, also provides calcium"
+    },
+    {
+      "id": "F12",
+      "name": "Seaweed Extract",
+      "type": "organic",
+      "NPK_composition": {
+        "N": 1,
+        "P": 0.2,
+        "K": 2
+      },
+      "price_per_liter": 400.0,
+      "application_rate": "2-3 liters/acre (diluted)",
+      "environmental_impact": "very_low",
+      "effectiveness": "medium",
+      "best_for_stages": [
+        "all"
+      ],
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Rich in micronutrients, plant growth hormones, stress tolerance"
+    },
+    {
+      "id": "F13",
+      "name": "Ammonium Sulphate 21-0-0-24",
+      "type": "chemical",
+      "NPK_composition": {
+        "N": 21,
+        "P": 0,
+        "K": 0,
+        "S": 24
+      },
+      "price_per_kg": 15.0,
+      "application_rate": "60-100 kg/acre",
+      "environmental_impact": "medium",
+      "effectiveness": "high",
+      "best_for_stages": [
+        "vegetative"
+      ],
+      "crops": [
+        "rice",
+        "tea",
+        "vegetables"
+      ],
+      "additional_benefits": "Suitable for alkaline soils, provides nitrogen and sulphur"
+    },
+    {
+      "id": "F14",
+      "name": "Calcium Ammonium Nitrate (CAN) 25-0-0",
+      "type": "chemical",
+      "NPK_composition": {
+        "N": 25,
+        "P": 0,
+        "K": 0,
+        "Ca": 8
+      },
+      "price_per_kg": 18.0,
+      "application_rate": "50-80 kg/acre",
+      "environmental_impact": "medium",
+      "effectiveness": "very_high",
+      "best_for_stages": [
+        "vegetative",
+        "fruiting"
+      ],
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Provides readily available nitrogen with calcium"
+    },
+    {
+      "id": "F15",
+      "name": "Potassium Sulphate (SOP) 0-0-50-18",
+      "type": "chemical",
+      "NPK_composition": {
+        "N": 0,
+        "P": 0,
+        "K": 50,
+        "S": 18
+      },
+      "price_per_kg": 45.0,
+      "application_rate": "30-50 kg/acre",
+      "environmental_impact": "low",
+      "effectiveness": "very_high",
+      "best_for_stages": [
+        "flowering",
+        "fruiting"
+      ],
+      "crops": [
+        "tomato",
+        "grapes",
+        "tobacco",
+        "vegetables"
+      ],
+      "additional_benefits": "Chloride-free, ideal for chloride-sensitive crops"
+    },
+    {
+      "id": "F16",
+      "name": "Micronutrient Mixture (Chelated)",
+      "type": "chemical",
+      "NPK_composition": {
+        "Zn": 2.5,
+        "Fe": 1.5,
+        "Mn": 1,
+        "Cu": 0.5,
+        "B": 0.5,
+        "Mo": 0.05
+      },
+      "price_per_kg": 180.0,
+      "application_rate": "2-5 kg/acre or 2-3 g/liter as foliar spray",
+      "environmental_impact": "low",
+      "effectiveness": "high",
+      "best_for_stages": [
+        "all"
+      ],
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Corrects micronutrient deficiencies, improves crop quality"
+    },
+    {
+      "id": "F17",
+      "name": "Humic Acid",
+      "type": "organic",
+      "NPK_composition": {
+        "N": 0,
+        "P": 0,
+        "K": 0
+      },
+      "price_per_liter": 350.0,
+      "application_rate": "2-3 liters/acre (soil) or 0.5 ml/liter (foliar)",
+      "environmental_impact": "very_low",
+      "effectiveness": "medium",
+      "best_for_stages": [
+        "all"
+      ],
+      "crops": [
+        "all"
+      ],
+      "additional_benefits": "Improves nutrient uptake, soil structure, and water retention"
+    },
+    {
+      "id": "F18",
+      "name": "Rhizobium Bio-fertilizer",
+      "type": "bio_fertilizer",
+      "NPK_composition": {
+        "N": "biological",
+        "P": 0,
+        "K": 0
+      },
+      "price_per_kg": 80.0,
+      "application_rate": "250g per 10kg seed",
+      "environmental_impact": "very_low",
+      "effectiveness": "high",
+      "best_for_stages": [
+        "planting"
+      ],
+      "crops": [
+        "pulses",
+        "legumes",
+        "soybean",
+        "chickpea"
+      ],
+      "additional_benefits": "Biological nitrogen fixation, can save 25-30kg urea/acre"
     }
   ]
 }

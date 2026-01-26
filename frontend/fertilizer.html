@@ -20,7 +20,7 @@
             <div class="sidebar-header">
                 <div class="sidebar-logo">
                     <span>🌱</span>
-                    <h2>AgriTech AI</h2>
+                    <h2 data-translate="appName">AgriTech AI</h2>
                 </div>
                 <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">☰</button>
             </div>
@@ -29,6 +29,10 @@
                 </li>
                 <li><a href="disease-detection.html"><span class="nav-icon">📷</span> <span
                             data-translate="diseaseDetection">Disease Detection</span></a></li>
+                <li><a href="disease-risk.html"><span class="nav-icon">⚠️</span> <span
+                            data-translate="diseaseRisk">Disease Risk Prediction</span></a></li>
+                <li><a href="pest-risk.html"><span class="nav-icon">🐛</span> <span data-translate="pestRisk">Pest Risk
+                            Prediction</span></a></li>
                 <li><a href="fertilizer.html" class="active"><span class="nav-icon">🌱</span> <span
                             data-translate="fertilizerRecommendation">Fertilizer Recommendation</span></a></li>
             </ul>
@@ -88,6 +92,41 @@
                 <div class="card">
                     <h2 data-translate="farmInfo">🚜 Farm Information</h2>
 
+                    <!-- LOCATION METHOD -->
+                    <div class="form-group">
+                        <label data-translate="locationMethod">Location Method (for Weather-Aware
+                            Recommendations)</label>
+                        <select id="locationMethod" class="form-control" onchange="toggleFertilizerLocation()">
+                            <option value="none">❌ No Location (Basic Recommendations)</option>
+                            <option value="text" data-translate="useCityPincode">📝 Enter City/Pincode</option>
+                            <option value="gps" data-translate="useGps">📍 Use GPS Coordinates (Most Precise)</option>
+                        </select>
+                    </div>
+
+                    <!-- TEXT LOCATION INPUT -->
+                    <div id="textLocationGroup" class="form-group" style="display: none;">
+                        <label data-translate="locationCityPincode">Location (City or Pincode)</label>
+                        <input type="text" id="location" class="form-control" placeholder="e.g., Chennai or 600001">
+                        <small class="form-text text-muted">Weather-based fertilizer timing</small>
+                    </div>
+
+                    <!-- GPS LOCATION INPUT -->
+                    <div id="gpsLocationGroup" class="form-group" style="display: none;">
+                        <label data-translate="latitude">GPS Coordinates</label>
+                        <button type="button" class="btn btn-success" onclick="getMyFertilizerLocation()"
+                            style="width: 100%; margin-bottom: 10px;">
+                            <span data-translate="useMyLocation">📍 Use My Current Location</span>
+                        </button>
+                        <div style="display: flex; gap: 10px;">
+                            <input type="number" id="fertLatitude" class="form-control" placeholder="Latitude"
+                                step="0.0001">
+                            <input type="number" id="fertLongitude" class="form-control" placeholder="Longitude"
+                                step="0.0001">
+                        </div>
+                        <small class="form-text text-muted">Hyperlocal weather for precise fertilizer timing</small>
+                        <div id="fertGpsStatus" style="margin-top: 5px; font-size: 0.9em;"></div>
+                    </div>
+
                     <div class="form-group">
                         <label data-translate="selectCrop">Select Crop</label>
                         <select id="cropSelect" class="form-control">
@@ -112,6 +151,10 @@
                             <option value="Loamy" data-translate="loamy">Loamy</option>
                             <option value="Sandy" data-translate="sandy">Sandy</option>
                             <option value="Clay" data-translate="clay">Clay</option>
+                            <option value="Clay Loam" data-translate="clayLoam">Clay Loam</option>
+                            <option value="Sandy Loam" data-translate="sandyLoam">Sandy Loam</option>
+                            <option value="Black Cotton" data-translate="blackCotton">Black Cotton</option>
+                            <option value="Red Soil" data-translate="redSoil">Red Soil</option>
                         </select>
                     </div>
 
@@ -124,9 +167,16 @@
                         <label data-translate="growthStage">Growth Stage</label>
                         <select id="growthSelect" class="form-control">
                             <option data-translate="selectGrowthStage">-- Select Growth Stage --</option>
-                            <option value="Seedling" data-translate="seedling">Seedling</option>
-                            <option value="Vegetative" data-translate="vegetative">Vegetative</option>
-                            <option value="Flowering" data-translate="flowering">Flowering</option>
+                            <!-- Dynamic options populated by JavaScript based on selected crop -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Land Type (Terrain)</label>
+                        <select id="landTypeSelect" class="form-control">
+                            <option value="flat" selected>Flat</option>
+                            <option value="sloped">Sloped (Increased runoff risk)</option>
+                            <option value="terrace">Terrace (Better water retention)</option>
                         </select>
                     </div>
 

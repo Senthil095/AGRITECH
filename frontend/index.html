@@ -20,7 +20,7 @@
       <div class="sidebar-header">
         <div class="sidebar-logo">
           <span>🌱</span>
-          <h2>AgriTech</h2>
+          <h2 data-translate="appName">AgriTech AI</h2>
         </div>
         <button class="mobile-menu-toggle" onclick="toggleMobileMenu()" aria-label="Toggle menu">☰</button>
       </div>
@@ -29,6 +29,10 @@
               data-translate="home">Home</span></a></li>
         <li><a href="disease-detection.html"><span class="nav-icon">📷</span> <span
               data-translate="diseaseDetection">Disease Detection</span></a></li>
+        <li><a href="disease-risk.html"><span class="nav-icon">⚠️</span> <span data-translate="diseaseRisk">Disease Risk
+              Prediction</span></a></li>
+        <li><a href="pest-risk.html"><span class="nav-icon">🐛</span> <span data-translate="pestRisk">Pest Risk
+              Prediction</span></a></li>
         <li><a href="fertilizer.html"><span class="nav-icon">🌱</span> <span
               data-translate="fertilizerRecommendation">Fertilizer Recommendation</span></a></li>
       </ul>
@@ -76,8 +80,8 @@
       <!-- HEADER -->
       <header class="header">
         <div class="header-content">
-          <h1>🌱 AgriTech</h1>
-          <p class="tagline">Sustainable Farming Decision Support System</p>
+          <h1>🌱 <span data-translate="appName">AgriTech AI</span></h1>
+          <p class="tagline" data-translate="taglineMain">Sustainable Farming Decision Support System</p>
         </div>
       </header>
 
@@ -102,6 +106,24 @@
             <span class="feature-link" data-translate="getStarted">Get Started →</span>
           </a>
 
+          <a href="disease-risk.html" class="feature-card">
+            <div class="feature-icon">⚠️</div>
+            <h3 data-translate="diseaseRiskTitle">Disease Risk Prediction</h3>
+            <p data-translate="diseaseRiskDesc">Predict disease risk BEFORE symptoms appear using real-time weather data
+              and crop analysis. Get
+              preventive recommendations.
+            </p>
+            <span class="feature-link">Predict Risk →</span>
+          </a>
+
+          <a href="pest-risk.html" class="feature-card">
+            <div class="feature-icon">🐛</div>
+            <h3 data-translate="pestRiskTitle">Pest Risk Prediction</h3>
+            <p data-translate="pestRiskDesc">Predict pest pressure BEFORE infestation using weather patterns and soil
+              analysis. Get preventive control measures.</p>
+            <span class="feature-link">Predict Risk →</span>
+          </a>
+
           <a href="fertilizer.html" class="feature-card">
             <div class="feature-icon">🌱</div>
             <h3 data-translate="fertilizerTitle">Fertilizer Recommendation</h3>
@@ -120,16 +142,6 @@
               <li data-translate="personalizedRec">Personalized recommendations</li>
               <li data-translate="organicOptions">Organic solution options</li>
               <li data-translate="easyUse">Easy to use interface</li>
-            </ul>
-          </div>
-
-          <div class="card info-card">
-            <h3 data-translate="supportedCrops">📊 Supported Crops</h3>
-            <ul>
-              <li data-translate="tomato">Tomato</li>
-              <li data-translate="potato">Potato</li>
-              <li data-translate="pepper">Pepper</li>
-              <li data-translate="andMore">And more coming soon!</li>
             </ul>
           </div>
         </div>

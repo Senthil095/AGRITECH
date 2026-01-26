@@ -1,0 +1,138 @@
+{
+    "metadata": {
+        "source": "Ministry of Agriculture & Farmers Welfare - Market Intelligence",
+        "description": "Average crop yields and market prices for economic impact calculation",
+        "note": "Prices and yields are indicative averages, actual values vary by region and season",
+        "last_updated": "2024-Q4"
+    },
+    "crops": {
+        "rice": {
+            "avg_yield_per_acre_kg": 2500,
+            "market_price_per_kg_inr": 30,
+            "price_range": {
+                "min": 25,
+                "max": 35
+            }
+        },
+        "wheat": {
+            "avg_yield_per_acre_kg": 2200,
+            "market_price_per_kg_inr": 25,
+            "price_range": {
+                "min": 20,
+                "max": 30
+            }
+        },
+        "maize": {
+            "avg_yield_per_acre_kg": 2800,
+            "market_price_per_kg_inr": 22,
+            "price_range": {
+                "min": 18,
+                "max": 26
+            }
+        },
+        "tomato": {
+            "avg_yield_per_acre_kg": 12000,
+            "market_price_per_kg_inr": 15,
+            "price_range": {
+                "min": 8,
+                "max": 25
+            }
+        },
+        "potato": {
+            "avg_yield_per_acre_kg": 10000,
+            "market_price_per_kg_inr": 12,
+            "price_range": {
+                "min": 8,
+                "max": 18
+            }
+        },
+        "cotton": {
+            "avg_yield_per_acre_kg": 600,
+            "market_price_per_kg_inr": 60,
+            "price_range": {
+                "min": 50,
+                "max": 70
+            }
+        },
+        "pepper": {
+            "avg_yield_per_acre_kg": 3000,
+            "market_price_per_kg_inr": 40,
+            "price_range": {
+                "min": 30,
+                "max": 60
+            }
+        },
+        "onion": {
+            "avg_yield_per_acre_kg": 8000,
+            "market_price_per_kg_inr": 18,
+            "price_range": {
+                "min": 10,
+                "max": 30
+            }
+        },
+        "cabbage": {
+            "avg_yield_per_acre_kg": 15000,
+            "market_price_per_kg_inr": 10,
+            "price_range": {
+                "min": 6,
+                "max": 15
+            }
+        },
+        "sugarcane": {
+            "avg_yield_per_acre_kg": 40000,
+            "market_price_per_kg_inr": 3.5,
+            "price_range": {
+                "min": 3,
+                "max": 4
+            }
+        },
+        "brinjal": {
+            "avg_yield_per_acre_kg": 9000,
+            "market_price_per_kg_inr": 20,
+            "price_range": {
+                "min": 12,
+                "max": 30
+            }
+        },
+        "groundnut": {
+            "avg_yield_per_acre_kg": 1500,
+            "market_price_per_kg_inr": 60,
+            "price_range": {
+                "min": 50,
+                "max": 75
+            }
+        }
+    },
+    "preventive_action_costs": {
+        "organic_spray": {
+            "cost_per_acre_inr": 500,
+            "description": "Neem oil, bio-pesticides",
+            "applications_needed": 2
+        },
+        "chemical_spray": {
+            "cost_per_acre_inr": 800,
+            "description": "Chemical fungicides/pesticides",
+            "applications_needed": 2
+        },
+        "bio_control": {
+            "cost_per_acre_inr": 600,
+            "description": "Biological control agents",
+            "applications_needed": 1
+        },
+        "resistant_variety": {
+            "cost_per_acre_inr": 200,
+            "description": "Extra cost for disease-resistant seeds",
+            "applications_needed": 1
+        },
+        "cultural_practices": {
+            "cost_per_acre_inr": 300,
+            "description": "Proper spacing, drainage, crop rotation",
+            "applications_needed": 1
+        }
+    },
+    "notes": {
+        "yield_caveat": "Actual yields depend on soil quality, irrigation, and farming practices",
+        "price_caveat": "Market prices fluctuate based on season, demand, and regional factors",
+        "preventive_cost_caveat": "Costs are estimates, actual costs vary by brand and region"
+    }
+}
