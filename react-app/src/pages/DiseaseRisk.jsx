@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import LocationPicker from '../components/LocationPicker';
 import { predictDiseaseRisk } from '../api';
 import ReactMarkdown from 'react-markdown';
+import { useLanguage } from '../context/LanguageContext';
 
 const CROPS = ['Rice', 'Tomato', 'Potato', 'Maize', 'Cotton', 'Wheat', 'Pepper', 'Onion', 'Sugarcane', 'Chilli'];
 
@@ -21,6 +22,7 @@ const GROWTH_STAGES = {
 const LAND_TYPES = ['flat', 'sloped', 'terrace'];
 
 export default function DiseaseRisk() {
+  const { t } = useLanguage();
   const [crop, setCrop] = useState('');
   const [growthStage, setGrowthStage] = useState('');
   const [landType, setLandType] = useState('flat');
@@ -108,10 +110,10 @@ export default function DiseaseRisk() {
     <div className="space-y-10 pb-12">
       <header className="mb-8 pt-4 relative animate-on-scroll [animation:animationIn_0.8s_ease-out_0.1s_both]">
         <h1 className="text-4xl md:text-5xl font-serif text-slate-800 tracking-tight leading-tight mb-3 flex items-center">
-          <span className="mr-4 text-amber-500">⚠️</span> Disease Risk Prediction
+          <span className="mr-4 text-amber-500">⚠️</span> {t('Disease Risk Prediction')}
         </h1>
         <p className="text-lg text-slate-500 font-sans max-w-2xl leading-relaxed">
-          Anticipate outbreaks before they happen. Input your crop details and location to get real-time weather-based disease risk predictions.
+          {t('Anticipate outbreaks before they happen. Input your crop details and location to get real-time weather-based disease risk predictions.')}
         </p>
       </header>
 
@@ -120,40 +122,40 @@ export default function DiseaseRisk() {
         <div className="absolute top-0 right-0 w-64 h-64 bg-amber-500/5 rounded-full blur-3xl -mt-20 -mr-20 pointer-events-none" />
 
         <h2 className="text-2xl font-serif mb-8 text-slate-800 font-medium">
-          Crop & Environmental Parameters
+          {t('Crop & Environmental Parameters')}
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10 mb-10">
           {/* Crop */}
           <div className="space-y-3">
-            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">Crop</label>
+            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">{t('Crop')}</label>
             <select
               value={crop}
               onChange={(e) => setCrop(e.target.value)}
               className="w-full bg-white/50 border border-slate-200/60 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 rounded-xl px-5 py-3.5 outline-none transition-all appearance-none"
             >
-              <option value="">Select crop...</option>
+              <option value="">{t('Select crop...')}</option>
               {CROPS.map((c) => <option key={c} value={c}>{c}</option>)}
             </select>
           </div>
 
           {/* Growth Stage */}
           <div className="space-y-3">
-            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">Growth Stage</label>
+            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">{t('Growth Stage')}</label>
             <select
               value={growthStage}
               onChange={(e) => setGrowthStage(e.target.value)}
               disabled={!crop}
               className="w-full bg-white/50 border border-slate-200/60 focus:border-amber-400 focus:ring-2 focus:ring-amber-400/20 rounded-xl px-5 py-3.5 outline-none transition-all appearance-none disabled:opacity-50"
             >
-              <option value="">{crop ? 'Select stage...' : 'Select a crop first'}</option>
+              <option value="">{crop ? t('Select stage...') : t('Select a crop first')}</option>
               {stages.map((s) => <option key={s} value={s}>{s}</option>)}
             </select>
           </div>
 
           {/* Land Type */}
           <div className="space-y-3">
-            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">Land Type</label>
+            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">{t('Land Type')}</label>
             <select
               value={landType}
               onChange={(e) => setLandType(e.target.value)}
@@ -175,7 +177,7 @@ export default function DiseaseRisk() {
                 className="w-5 h-5 rounded border-slate-300 text-amber-500 focus:ring-amber-400/20"
               />
               <span className="text-sm font-semibold text-slate-600 uppercase tracking-wider">
-                Prefer Organic Solutions
+                {t('Prefer Organic Solutions')}
               </span>
             </label>
           </div>
@@ -202,10 +204,10 @@ export default function DiseaseRisk() {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
-                Analyzing Risk...
+                {t('Analyzing Risk...')}
               </>
             ) : (
-              'Calculate Risk Probability'
+              t('Calculate Risk Probability')
             )}
           </button>
         </div>
@@ -232,12 +234,12 @@ export default function DiseaseRisk() {
               </div>
               <div className="flex-1">
                 <h3 className="text-2xl font-serif text-slate-800 mb-1">
-                  Overall Risk: <span className={`font-bold ${getRiskColor(result.overall_risk_level)}`}>
-                    {result.overall_risk_level?.toUpperCase()}
+                  {t('Overall Risk')}: <span className={`font-bold ${getRiskColor(result.overall_risk_level)}`}>
+                    {t(result.overall_risk_level?.toUpperCase())}
                   </span>
                 </h3>
                 <p className="text-slate-500">
-                  Location: {result.location} · Precision: {result.precision}
+                  {t('Location')}: {result.location} · {t('Precision')}: {result.precision}
                 </p>
                 {result.overall_risk_score != null && (
                   <div className="mt-3 flex items-center gap-3">
@@ -262,14 +264,14 @@ export default function DiseaseRisk() {
           {result.weather_data?.current_weather && (
             <div className="glass-card rounded-3xl p-8 md:p-10 animate-on-scroll [animation:animationIn_0.5s_ease-out_0.1s_both]">
               <h3 className="text-xl font-serif text-slate-800 mb-6 flex items-center gap-2">
-                🌤️ Current Weather Conditions
+                🌤️ {t('Current Weather Conditions')}
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {[
-                  { label: 'Temperature', value: `${result.weather_data.current_weather.temperature}°C`, icon: '🌡️' },
-                  { label: 'Humidity', value: `${result.weather_data.current_weather.humidity}%`, icon: '💧' },
-                  { label: 'Wind Speed', value: `${result.weather_data.current_weather.wind_speed} m/s`, icon: '💨' },
-                  { label: 'Conditions', value: result.weather_data.current_weather.conditions, icon: '☁️' },
+                  { label: t('Temperature'), value: `${result.weather_data.current_weather.temperature}°C`, icon: '🌡️' },
+                  { label: t('Humidity'), value: `${result.weather_data.current_weather.humidity}%`, icon: '💧' },
+                  { label: t('Wind Speed'), value: `${result.weather_data.current_weather.wind_speed} m/s`, icon: '💨' },
+                  { label: t('Conditions'), value: result.weather_data.current_weather.conditions, icon: '☁️' },
                 ].map((item) => (
                   <div key={item.label} className="bg-white/50 border border-slate-100 rounded-xl p-4 text-center">
                     <span className="text-2xl">{item.icon}</span>
@@ -285,7 +287,7 @@ export default function DiseaseRisk() {
           {result.disease_predictions?.length > 0 && (
             <div className="glass-card rounded-3xl p-8 md:p-10 animate-on-scroll [animation:animationIn_0.5s_ease-out_0.15s_both]">
               <h3 className="text-xl font-serif text-slate-800 mb-6 flex items-center gap-2">
-                🦠 Probable Diseases
+                🦠 {t('Probable Diseases')}
               </h3>
               <div className="space-y-4">
                 {result.disease_predictions.map((d, i) => (
@@ -300,7 +302,7 @@ export default function DiseaseRisk() {
                     </div>
                     {d.triggers && d.triggers.length > 0 && (
                       <p className="text-sm text-slate-500">
-                        <span className="font-medium">Triggers:</span> {d.triggers.join(', ')}
+                        <span className="font-medium">{t('Triggers')}:</span> {d.triggers.join(', ')}
                       </p>
                     )}
                   </div>
@@ -313,7 +315,7 @@ export default function DiseaseRisk() {
           {result.alerts?.length > 0 && (
             <div className="glass-card rounded-3xl p-8 md:p-10 animate-on-scroll [animation:animationIn_0.5s_ease-out_0.2s_both]">
               <h3 className="text-xl font-serif text-slate-800 mb-6 flex items-center gap-2">
-                🚨 Alerts & Warnings
+                🚨 {t('Alerts & Warnings')}
               </h3>
               <div className="space-y-3">
                 {result.alerts.map((alert, i) => (
@@ -329,7 +331,7 @@ export default function DiseaseRisk() {
           {result.preventive_measures && (
             <div className="glass-card rounded-3xl p-8 md:p-10 animate-on-scroll [animation:animationIn_0.5s_ease-out_0.25s_both]">
               <h3 className="text-xl font-serif text-slate-800 mb-6 flex items-center gap-2">
-                🛡️ Preventive Measures
+                🛡️ {t('Preventive Measures')}
               </h3>
               <div className="prose prose-slate max-w-none text-sm leading-relaxed">
                 {typeof result.preventive_measures === 'string' ? (
@@ -352,7 +354,7 @@ export default function DiseaseRisk() {
       {/* API error from backend */}
       {result && result.success === false && (
         <div className="glass-card rounded-3xl p-8 animate-on-scroll [animation:animationIn_0.5s_ease-out_both] border border-red-200 bg-red-50">
-          <p className="text-red-700">❌ {result.error || 'Prediction failed'}</p>
+          <p className="text-red-700">❌ {result.error || t('Prediction failed')}</p>
         </div>
       )}
     </div>

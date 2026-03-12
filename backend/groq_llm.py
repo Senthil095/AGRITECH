@@ -648,3 +648,53 @@ def get_fallback_fertilizer_recommendations(crop: str, soil_type: str, growth_st
 • Never exceed recommended dosage
 • Keep fertilizer away from stem contact"""
     }
+
+# ============================================
+# TRANSLATION UTILITY
+# ============================================
+
+def translate_json(data: dict, target_language: str) -> dict:
+    """Translate dictionary string values using Groq LLM."""
+    if target_language == "en" or not GROQ_API_KEY:
+        return data
+        
+    try:
+        import json
+        client = Groq(api_key=GROQ_API_KEY)
+        
+        langs = {
+            "hi": "Hindi", "ta": "Tamil", "te": "Telugu", 
+            "gu": "Gujarati", "pa": "Punjabi"
+        }
+        lang_name = langs.get(target_language, target_language)
+        
+        prompt = f"""Translate ALL string values in the following JSON object to {lang_name}. 
+DO NOT translate the JSON keys.
+DO NOT wrap the output in markdown code blocks. Output ONLY the raw valid JSON.
+Keep any emojis or formatting.
+
+JSON to translate:
+{json.dumps(data)}
+"""
+        response = client.chat.completions.create(
+            model="llama-3.3-70b-versatile",
+            messages=[
+                {"role": "system", "content": "You are a professional agricultural translator. Return ONLY valid JSON with translated values. No formatting, no markdown, just JSON."},
+                {"role": "user", "content": prompt}
+            ],
+            temperature=0.1,
+            max_tokens=3000
+        )
+        
+        translated_text = response.choices[0].message.content.strip()
+        if translated_text.startswith("```json"):
+            translated_text = translated_text[7:]
+        if translated_text.startswith("```"):
+            translated_text = translated_text[3:]
+        if translated_text.endswith("```"):
+            translated_text = translated_text[:-3]
+            
+        return json.loads(translated_text.strip())
+    except Exception as e:
+        print(f"Translation error: {e}")
+        return data

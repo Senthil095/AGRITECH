@@ -1,7 +1,9 @@
 import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Home() {
+  const { t } = useLanguage();
   // Re-trigger the global intersection observer when this route loads
   useEffect(() => {
     if (window.reInitAnimations) {
@@ -11,34 +13,34 @@ export default function Home() {
 
   const features = [
     {
-      title: 'Disease Detection',
+      title: t('disease_detection'),
       icon: '📷',
-      description: 'Upload plant leaf images to detect diseases and get treatment recommendations using AI-powered analysis.',
-      linkText: 'Get Started',
+      description: t('feature_disease_desc'),
+      linkText: t('get_started'),
       path: '/disease-detection',
       color: 'bg-emerald-50 text-emerald-700',
     },
     {
-      title: 'Disease Risk Prediction',
+      title: t('disease_risk'),
       icon: '⚠️',
-      description: 'Predict disease risk BEFORE symptoms appear using real-time weather data and crop analysis.',
-      linkText: 'Predict Risk',
+      description: t('feature_disease_risk_desc'),
+      linkText: t('predict_risk'),
       path: '/disease-risk',
       color: 'bg-amber-50 text-amber-600',
     },
     {
-      title: 'Pest Risk Prediction',
+      title: t('pest_risk'),
       icon: '🐛',
-      description: 'Predict pest pressure BEFORE infestation using weather patterns and soil analysis. Get preventive control measures.',
-      linkText: 'Predict Risk',
+      description: t('feature_pest_desc'),
+      linkText: t('predict_risk'),
       path: '/pest-risk',
       color: 'bg-rose-50 text-rose-600',
     },
     {
-      title: 'Fertilizer Recommendation',
+      title: t('fertilizer'),
       icon: '🌱',
-      description: 'Get personalized fertilizer advice based on your crop type, soil conditions, and growth stage.',
-      linkText: 'Get Started',
+      description: t('feature_fert_desc'),
+      linkText: t('get_started'),
       path: '/fertilizer',
       color: 'bg-sky-50 text-sky-600',
     },
@@ -49,10 +51,10 @@ export default function Home() {
       {/* Header element */}
       <header className="mb-2 pt-4 relative animate-on-scroll [animation:animationIn_0.8s_ease-out_0.1s_both]">
         <h1 className="text-5xl md:text-6xl font-serif text-slate-800 tracking-tight leading-tight mb-4">
-          Nurture the future <br /> of <span className="text-primary italic">farming.</span>
+          {t('hero_title_1')} <br /> {t('hero_title_2')} <span className="text-primary italic">{t('hero_title_3')}</span>
         </h1>
         <p className="text-lg text-slate-500 font-sans max-w-xl leading-relaxed">
-          AgriTech AI bridges the gap between traditional agriculture and modern machine learning, delivering predictive insights right to your fields.
+          {t('hero_subtitle')}
         </p>
       </header>
 
@@ -66,12 +68,12 @@ export default function Home() {
         />
 
         <div className="relative z-20 glass-card p-8 rounded-2xl max-w-2xl border border-white/20">
-          <h2 className="text-3xl font-serif text-slate-800 font-medium mb-3">Intelligent precision.</h2>
+          <h2 className="text-3xl font-serif text-slate-800 font-medium mb-3">{t('intelligent_precision')}</h2>
           <p className="text-slate-600 text-lg leading-relaxed mb-6">
-            Upload images of symptomatic leaves, predict atmospheric risks, and optimize your soil nutrient balance in one unified platform.
+            {t('intelligent_desc')}
           </p>
           <button className="bg-primary hover:bg-primary-hover text-white px-6 py-3 rounded-xl font-medium transition-colors shadow-lg shadow-primary/20">
-            Explore Capabilities
+            {t('explore_btn')}
           </button>
         </div>
       </div>

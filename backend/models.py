@@ -41,6 +41,7 @@ class FarmInfo(BaseModel):
     location: Optional[str] = None  # City/Pincode (optional if GPS provided)
     latitude: Optional[float] = None  # GPS latitude
     longitude: Optional[float] = None  # GPS longitude
+    language: Optional[str] = "en"  # requested language
 
 class FertilizerRecommendation(BaseModel):
     soil_analysis: str
@@ -99,6 +100,7 @@ class DiseaseRiskRequest(BaseModel):
     prefer_organic: bool = True
     land_type: str = "flat"
     soil_type: Optional[str] = None  # clay, sandy, loamy, black, red, alluvial
+    language: Optional[str] = "en"  # requested language
 
 class DiseaseRisk(BaseModel):
     disease: str

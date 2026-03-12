@@ -1,7 +1,9 @@
 import { useState, useRef, useEffect, useCallback } from 'react';
 import { detectDisease } from '../api';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function DiseaseDetection() {
+  const { t } = useLanguage();
   const [selectedFile, setSelectedFile] = useState(null);
   const [previewUrl, setPreviewUrl] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -82,10 +84,10 @@ export default function DiseaseDetection() {
       {/* Header */}
       <header className="mb-8 pt-4 relative animate-on-scroll [animation:animationIn_0.8s_ease-out_0.1s_both]">
         <h1 className="text-4xl md:text-5xl font-serif text-slate-800 tracking-tight leading-tight mb-3 flex items-center">
-          <span className="mr-4 text-primary">📷</span> Disease Detection
+          <span className="mr-4 text-primary">📷</span> {t('disease_detection')}
         </h1>
         <p className="text-lg text-slate-500 font-sans max-w-2xl leading-relaxed">
-          Upload a high-resolution image of a symptomatic leaf. Our EfficientNetB4 AI model analyzes 38 disease classes across 14 crops with 97.66% accuracy.
+          {t('upload_desc')}
         </p>
       </header>
 
@@ -94,7 +96,7 @@ export default function DiseaseDetection() {
         <div className="absolute inset-0 bg-gradient-to-br from-primary/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none" />
 
         <h2 className="text-2xl font-serif mb-8 text-slate-800 font-medium">
-          Leaf Specimen Upload
+          {t('upload_title')}
         </h2>
 
         {/* Upload area / Preview */}
@@ -114,11 +116,11 @@ export default function DiseaseDetection() {
                 </svg>
               </div>
               <p className="text-xl font-medium text-slate-700 mb-2">
-                {dragOver ? 'Drop your image here' : 'Drag and drop your image here'}
+                {dragOver ? t('dropzone_drop_text') : t('dropzone_text')}
               </p>
-              <p className="text-slate-500 text-sm mb-8">Supports JPG, PNG and HEIC up to 10MB.</p>
+              <p className="text-slate-500 text-sm mb-8">{t('dropzone_sub')}</p>
               <button className="bg-white border border-slate-200 text-slate-700 hover:text-primary hover:border-primary/50 px-6 py-2.5 rounded-xl font-medium transition-all shadow-sm">
-                Browse Files
+                {t('browse_files')}
               </button>
             </div>
           </div>
@@ -162,14 +164,14 @@ export default function DiseaseDetection() {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
-                Analyzing with AI...
+                {t('analyzing_btn')}
               </>
             ) : (
               <>
                 <svg className="w-6 h-6 mr-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
-                Analyze Image
+                {t('analyze_btn')}
               </>
             )}
           </button>
@@ -199,7 +201,7 @@ export default function DiseaseDetection() {
                   {result.prediction.disease_name || result.prediction.disease.replace(/___/g, ' – ').replace(/_/g, ' ')}
                 </h3>
                 <p className="text-slate-500 mb-3">
-                  Crop: <span className="font-semibold text-slate-700">{result.prediction.crop_type || '—'}</span>
+                  {t('Crop')}: <span className="font-semibold text-slate-700">{result.prediction.crop_type || '—'}</span>
                 </p>
                 <div className="flex items-center gap-3">
                   <div className="flex-1 h-3 bg-slate-100 rounded-full overflow-hidden">
@@ -223,7 +225,7 @@ export default function DiseaseDetection() {
             !(result.pesticides.length === 1 && result.pesticides[0].name?.includes('No pesticide')) && (
               <div className="glass-card rounded-3xl p-8 md:p-10 animate-on-scroll [animation:animationIn_0.5s_ease-out_0.1s_both]">
                 <h3 className="text-xl font-serif text-slate-800 mb-6 flex items-center gap-2">
-                  📋 Pesticide Recommendations
+                  📋 {t('Pesticide Recommendations')}
                 </h3>
                 <div className="grid gap-4 md:grid-cols-2">
                   {result.pesticides.map((p, i) => (
@@ -233,10 +235,10 @@ export default function DiseaseDetection() {
                         <span className={`text-xs font-medium px-2.5 py-1 rounded-full ${p.type === 'organic' ? 'bg-green-100 text-green-700' : 'bg-blue-100 text-blue-700'
                           }`}>{p.type}</span>
                       </div>
-                      <p className="text-sm text-slate-500">💊 Dosage: {p.dosage}</p>
-                      <p className="text-sm text-slate-500">🔄 Frequency: {p.frequency}</p>
+                      <p className="text-sm text-slate-500">💊 {t('Dosage')}: {p.dosage}</p>
+                      <p className="text-sm text-slate-500">🔄 {t('Frequency')}: {p.frequency}</p>
                       {p.environmental_impact && (
-                        <p className="text-sm text-slate-500">🌍 Impact: {p.environmental_impact}</p>
+                        <p className="text-sm text-slate-500">🌍 {t('Impact')}: {p.environmental_impact}</p>
                       )}
                       {/* Shopping links */}
                       <div className="flex gap-2 mt-3">
@@ -267,17 +269,17 @@ export default function DiseaseDetection() {
           {result.ai_recommendations && (
             <div className="glass-card rounded-3xl p-8 md:p-10 animate-on-scroll [animation:animationIn_0.5s_ease-out_0.2s_both]">
               <h3 className="text-xl font-serif text-slate-800 mb-6 flex items-center gap-2">
-                🤖 AI Treatment Plan
+                🤖 {t('AI Treatment Plan')}
               </h3>
               <div className="space-y-6">
                 {[
-                  { icon: '📖', title: 'About This Disease', key: 'disease_overview' },
-                  { icon: '🔍', title: 'Symptoms to Watch', key: 'symptoms' },
-                  { icon: '📋', title: 'Step-by-Step Treatment', key: 'step_by_step_treatment' },
-                  { icon: '🌿', title: 'Organic Remedies', key: 'organic_remedies' },
-                  { icon: '💊', title: 'Commercial Medicines', key: 'commercial_medicines' },
-                  { icon: '📊', title: 'Treatment Comparison', key: 'comparison_table' },
-                  { icon: '🛡️', title: 'Prevention Tips', key: 'prevention_tips' },
+                  { icon: '📖', title: t('About This Disease'), key: 'disease_overview' },
+                  { icon: '🔍', title: t('Symptoms to Watch'), key: 'symptoms' },
+                  { icon: '📋', title: t('Step-by-Step Treatment'), key: 'step_by_step_treatment' },
+                  { icon: '🌿', title: t('Organic Remedies'), key: 'organic_remedies' },
+                  { icon: '💊', title: t('Commercial Medicines'), key: 'commercial_medicines' },
+                  { icon: '📊', title: t('Treatment Comparison'), key: 'comparison_table' },
+                  { icon: '🛡️', title: t('Prevention Tips'), key: 'prevention_tips' },
                 ].map(({ icon, title, key }) => {
                   const content = result.ai_recommendations[key];
                   if (!content) return null;
@@ -303,7 +305,7 @@ export default function DiseaseDetection() {
       {/* Supported Crops Info */}
       <div className="glass-card rounded-3xl p-8 animate-on-scroll [animation:animationIn_0.8s_ease-out_0.4s_both]">
         <h3 className="text-lg font-serif text-slate-800 mb-4 flex items-center gap-2">
-          🌾 Supported Crops & Diseases
+          🌾 {t('Supported Crops & Diseases')}
         </h3>
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-3 text-sm">
           {[
@@ -329,7 +331,7 @@ export default function DiseaseDetection() {
           ))}
         </div>
         <p className="text-xs text-slate-400 mt-4">
-          Powered by EfficientNetB4 · 38 disease classes · 97.66% accuracy · PlantVillage dataset
+          {t('Powered by EfficientNetB4 · 38 disease classes · 97.66% accuracy · PlantVillage dataset')}
         </p>
       </div>
     </div>

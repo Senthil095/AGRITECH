@@ -6,7 +6,11 @@ const API_BASE = window.location.hostname === 'localhost' || window.location.hos
  * Generic fetch wrapper with error handling
  */
 async function request(endpoint, options = {}) {
-  const res = await fetch(`${API_BASE}${endpoint}`, {
+  const lang = window.appLanguage || 'en';
+  const url = new URL(`${API_BASE}${endpoint}`);
+  url.searchParams.append('language', lang);
+
+  const res = await fetch(url.toString(), {
     headers: { "Content-Type": "application/json", ...options.headers },
     ...options,
   });
@@ -19,8 +23,11 @@ async function request(endpoint, options = {}) {
 
 // ─── Disease Detection ───────────────────────────────────
 export async function detectDisease(file) {
+  const lang = window.appLanguage || 'en';
   const formData = new FormData();
   formData.append("file", file);
+  formData.append("language", lang);
+  
   const res = await fetch(`${API_BASE}/detect-disease`, {
     method: "POST",
     body: formData,
@@ -32,6 +39,7 @@ export async function detectDisease(file) {
 // ─── Disease Risk Prediction ─────────────────────────────
 export async function predictDiseaseRisk(payload) {
   // payload: { crop, growth_stage, location?, latitude?, longitude?, prefer_organic, land_type, soil_type? }
+  payload.language = window.appLanguage || 'en';
   return request("/predict-disease-risk", {
     method: "POST",
     body: JSON.stringify(payload),
@@ -41,6 +49,7 @@ export async function predictDiseaseRisk(payload) {
 // ─── Pest Risk Prediction ────────────────────────────────
 export async function predictPestRisk(payload) {
   // payload: same shape as disease risk
+  payload.language = window.appLanguage || 'en';
   return request("/predict-pest-risk", {
     method: "POST",
     body: JSON.stringify(payload),
@@ -50,6 +59,7 @@ export async function predictPestRisk(payload) {
 // ─── Fertilizer Recommendation ───────────────────────────
 export async function recommendFertilizer(payload) {
   // payload: { crop, soil_type, area, growth_stage, prefer_organic, land_type, location?, latitude?, longitude? }
+  payload.language = window.appLanguage || 'en';
   return request("/recommend-fertilizer", {
     method: "POST",
     body: JSON.stringify(payload),

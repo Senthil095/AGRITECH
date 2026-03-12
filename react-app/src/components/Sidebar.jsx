@@ -1,13 +1,16 @@
 import { NavLink } from 'react-router-dom';
 import { Home, Camera, AlertTriangle, Bug, Leaf } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 export default function Sidebar() {
+  const { language, setLanguage, t } = useLanguage();
+
   const navItems = [
-    { name: 'Home', path: '/', icon: Home },
-    { name: 'Disease Detection', path: '/disease-detection', icon: Camera },
-    { name: 'Disease Risk Prediction', path: '/disease-risk', icon: AlertTriangle },
-    { name: 'Pest Risk Prediction', path: '/pest-risk', icon: Bug },
-    { name: 'Fertilizer Recommendation', path: '/fertilizer', icon: Leaf },
+    { name: t('home'), path: '/', icon: Home },
+    { name: t('disease_detection'), path: '/disease-detection', icon: Camera },
+    { name: t('disease_risk'), path: '/disease-risk', icon: AlertTriangle },
+    { name: t('pest_risk'), path: '/pest-risk', icon: Bug },
+    { name: t('fertilizer'), path: '/fertilizer', icon: Leaf },
   ];
 
   return (
@@ -48,11 +51,22 @@ export default function Sidebar() {
       </div>
 
       <div className="p-6 border-t border-slate-100">
-        <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 flex items-center cursor-pointer hover:bg-slate-100 transition-colors">
+        <div className="bg-slate-50 rounded-xl p-4 border border-slate-100 flex items-center transition-colors">
           <span className="text-lg mr-3">🌐</span>
           <div className="flex-1">
-            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-0.5">Language</p>
-            <p className="text-sm font-medium text-slate-800">English (Mock)</p>
+            <p className="text-xs font-semibold text-slate-500 uppercase tracking-wider mb-1">{t('language')}</p>
+            <select
+              value={language}
+              onChange={(e) => setLanguage(e.target.value)}
+              className="w-full bg-transparent text-sm font-medium text-slate-800 outline-none cursor-pointer"
+            >
+              <option value="en">English</option>
+              <option value="hi">हिन्दी (Hindi)</option>
+              <option value="ta">தமிழ் (Tamil)</option>
+              <option value="te">తెలుగు (Telugu)</option>
+              <option value="gu">ગુજરાતી (Gujarati)</option>
+              <option value="pa">ਪੰਜਾਬੀ (Punjabi)</option>
+            </select>
           </div>
         </div>
       </div>

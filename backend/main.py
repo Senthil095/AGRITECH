@@ -1,11 +1,11 @@
-from fastapi import FastAPI, File, UploadFile
+from fastapi import FastAPI, File, UploadFile, Form
 from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image
 import io
 
 from disease_detection import predict_disease
 from decision_engine import recommend_pesticides
-from groq_llm import get_ai_recommendations, get_fertilizer_recommendations
+from groq_llm import get_ai_recommendations, get_fertilizer_recommendations, translate_json
 from models import DetectionResponse, FarmInfo, FertilizerResponse, DiseaseRiskRequest
 from weather_service import get_current_weather, get_weather_forecast, get_weather_summary, check_spray_timing, get_weather_by_coordinates
 from disease_risk_predictor import predict_disease_risk
@@ -30,7 +30,7 @@ app.add_middleware(
 )
 
 @app.post("/detect-disease", response_model=DetectionResponse)
-async def detect_disease(file: UploadFile = File(...)):
+async def detect_disease(file: UploadFile = File(...), language: str = Form("en")):
     image_bytes = await file.read()
     image = Image.open(io.BytesIO(image_bytes)).convert("RGB")
 
@@ -44,11 +44,16 @@ async def detect_disease(file: UploadFile = File(...)):
         pesticides_data=pesticides
     )
 
-    return {
+    response_data = {
         "prediction": prediction,
         "pesticides": pesticides,
         "ai_recommendations": ai_recs
     }
+    
+    if language != "en":
+        response_data = translate_json(response_data, language)
+        
+    return response_data
 
 
 @app.post("/recommend-fertilizer", response_model=FertilizerResponse)
@@ -99,6 +104,9 @@ async def recommend_fertilizer(farm_info: FarmInfo):
             "success": weather_data.get("success", False),
             "current_conditions": weather_data.get("current_weather", {})
         }
+        
+    if farm_info.language != "en":
+        response_data = translate_json(response_data, farm_info.language)
     
     return response_data
 
@@ -214,6 +222,9 @@ async def predict_risk(request: DiseaseRiskRequest):
     else:
         prediction["location_method"] = "text"
         prediction["precision"] = "medium"  # ~5-10km
+        
+    if request.language != "en":
+        prediction = translate_json(prediction, request.language)
     
     return prediction
 
@@ -335,6 +346,9 @@ async def predict_pest_risk_endpoint(request: DiseaseRiskRequest):
         )
         if yield_impact and yield_impact.get("success"):
             prediction["yield_impact"] = yield_impact
+            
+    if request.language != "en":
+        prediction = translate_json(prediction, request.language)
     
     return prediction
 

@@ -2,6 +2,7 @@ import { useState, useEffect, useCallback } from 'react';
 import LocationPicker from '../components/LocationPicker';
 import { recommendFertilizer } from '../api';
 import ReactMarkdown from 'react-markdown';
+import { useLanguage } from '../context/LanguageContext';
 
 const CROPS = ['Rice', 'Tomato', 'Potato', 'Maize', 'Cotton', 'Wheat', 'Pepper', 'Onion', 'Sugarcane', 'Chilli'];
 
@@ -22,6 +23,7 @@ const SOIL_TYPES = ['clay', 'sandy', 'loamy', 'black', 'red', 'alluvial'];
 const LAND_TYPES = ['flat', 'sloped', 'terrace'];
 
 export default function Fertilizer() {
+  const { t } = useLanguage();
   const [crop, setCrop] = useState('');
   const [growthStage, setGrowthStage] = useState('');
   const [soilType, setSoilType] = useState('');
@@ -100,10 +102,10 @@ export default function Fertilizer() {
     <div className="space-y-10 pb-12">
       <header className="mb-8 pt-4 relative animate-on-scroll [animation:animationIn_0.8s_ease-out_0.1s_both]">
         <h1 className="text-4xl md:text-5xl font-serif text-slate-800 tracking-tight leading-tight mb-3 flex items-center">
-          <span className="mr-4 text-sky-500">🌱</span> Fertilizer Recommendation
+          <span className="mr-4 text-sky-500">🌱</span> {t('Fertilizer Recommendation')}
         </h1>
         <p className="text-lg text-slate-500 font-sans max-w-2xl leading-relaxed">
-          Get AI-powered, weather-aware fertilizer prescriptions tailored to your crop, soil, and growth stage.
+          {t('Get AI-powered, weather-aware fertilizer prescriptions tailored to your crop, soil, and growth stage.')}
         </p>
       </header>
 
@@ -112,13 +114,13 @@ export default function Fertilizer() {
         <div className="absolute top-0 right-0 w-64 h-64 bg-sky-500/5 rounded-full blur-3xl -mt-20 -mr-20 pointer-events-none" />
 
         <h2 className="text-2xl font-serif mb-8 text-slate-800 font-medium">
-          Farm Information
+          {t('Farm Information')}
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10 mb-10">
           {/* Crop */}
           <div className="space-y-3">
-            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">Crop</label>
+            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">{t('Crop')}</label>
             <select
               value={crop}
               onChange={(e) => setCrop(e.target.value)}
@@ -131,7 +133,7 @@ export default function Fertilizer() {
 
           {/* Growth Stage */}
           <div className="space-y-3">
-            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">Growth Stage</label>
+            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">{t('Growth Stage')}</label>
             <select
               value={growthStage}
               onChange={(e) => setGrowthStage(e.target.value)}
@@ -145,7 +147,7 @@ export default function Fertilizer() {
 
           {/* Soil Type */}
           <div className="space-y-3">
-            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">Soil Type</label>
+            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">{t('Soil Type')}</label>
             <select
               value={soilType}
               onChange={(e) => setSoilType(e.target.value)}
@@ -160,7 +162,7 @@ export default function Fertilizer() {
 
           {/* Area */}
           <div className="space-y-3">
-            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">Area (acres)</label>
+            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">{t('Area (acres)')}</label>
             <input
               type="number"
               min="0.1"
@@ -174,7 +176,7 @@ export default function Fertilizer() {
 
           {/* Land Type */}
           <div className="space-y-3">
-            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">Land Type</label>
+            <label className="text-sm font-semibold text-slate-600 uppercase tracking-wider">{t('Land Type')}</label>
             <select
               value={landType}
               onChange={(e) => setLandType(e.target.value)}
@@ -196,7 +198,7 @@ export default function Fertilizer() {
                 className="w-5 h-5 rounded border-slate-300 text-sky-500 focus:ring-sky-400/20"
               />
               <span className="text-sm font-semibold text-slate-600 uppercase tracking-wider">
-                Prefer Organic Fertilizers
+                {t('Prefer Organic Fertilizers')}
               </span>
             </label>
           </div>
@@ -224,10 +226,10 @@ export default function Fertilizer() {
                   <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
                   <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
                 </svg>
-                Generating Prescription...
+                {t('Generating Prescription...')}
               </>
             ) : (
-              'Generate Fertilizer Prescription'
+              t('Generate Fertilizer Prescription')
             )}
           </button>
         </div>
@@ -247,14 +249,14 @@ export default function Fertilizer() {
           {result.farm_info && (
             <div className="glass-card rounded-3xl p-8 md:p-10 animate-on-scroll [animation:animationIn_0.5s_ease-out_both]">
               <h3 className="text-xl font-serif text-slate-800 mb-6 flex items-center gap-2">
-                📋 Farm Profile Summary
+                📋 {t('Farm Profile Summary')}
               </h3>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {[
-                  { label: 'Crop', value: result.farm_info.crop, icon: '🌾' },
-                  { label: 'Soil', value: result.farm_info.soil_type, icon: '🪨' },
-                  { label: 'Area', value: `${result.farm_info.area} acres`, icon: '📐' },
-                  { label: 'Stage', value: result.farm_info.growth_stage, icon: '🌿' },
+                  { label: t('Crop'), value: result.farm_info.crop, icon: '🌾' },
+                  { label: t('Soil'), value: result.farm_info.soil_type, icon: '🪨' },
+                  { label: t('Area'), value: `${result.farm_info.area} ${t('acres')}`, icon: '📐' },
+                  { label: t('Stage'), value: result.farm_info.growth_stage, icon: '🌿' },
                 ].map((item) => (
                   <div key={item.label} className="bg-white/50 border border-slate-100 rounded-xl p-4 text-center">
                     <span className="text-2xl">{item.icon}</span>
@@ -270,15 +272,15 @@ export default function Fertilizer() {
           {result.weather_context?.success && result.weather_context?.current_conditions && (
             <div className="glass-card rounded-3xl p-8 md:p-10 animate-on-scroll [animation:animationIn_0.5s_ease-out_0.1s_both]">
               <h3 className="text-xl font-serif text-slate-800 mb-6 flex items-center gap-2">
-                🌤️ Weather Context
+                🌤️ {t('Weather Context')}
               </h3>
-              <p className="text-sm text-slate-500 mb-4">Location: {result.weather_context.location}</p>
+              <p className="text-sm text-slate-500 mb-4">{t('Location')}: {result.weather_context.location}</p>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
                 {[
-                  { label: 'Temperature', value: `${result.weather_context.current_conditions.temperature}°C`, icon: '🌡️' },
-                  { label: 'Humidity', value: `${result.weather_context.current_conditions.humidity}%`, icon: '💧' },
-                  { label: 'Wind', value: `${result.weather_context.current_conditions.wind_speed} m/s`, icon: '💨' },
-                  { label: 'Conditions', value: result.weather_context.current_conditions.conditions, icon: '☁️' },
+                  { label: t('Temperature'), value: `${result.weather_context.current_conditions.temperature}°C`, icon: '🌡️' },
+                  { label: t('Humidity'), value: `${result.weather_context.current_conditions.humidity}%`, icon: '💧' },
+                  { label: t('Wind'), value: `${result.weather_context.current_conditions.wind_speed} m/s`, icon: '💨' },
+                  { label: t('Conditions'), value: result.weather_context.current_conditions.conditions, icon: '☁️' },
                 ].map((item) => (
                   <div key={item.label} className="bg-white/50 border border-slate-100 rounded-xl p-4 text-center">
                     <span className="text-2xl">{item.icon}</span>
@@ -293,17 +295,17 @@ export default function Fertilizer() {
           {/* Recommendation Sections */}
           <div className="glass-card rounded-3xl p-8 md:p-10 animate-on-scroll [animation:animationIn_0.5s_ease-out_0.15s_both]">
             <h3 className="text-xl font-serif text-slate-800 mb-6 flex items-center gap-2">
-              🧪 AI Fertilizer Prescription
+              🧪 {t('AI Fertilizer Prescription')}
             </h3>
             <div className="space-y-4">
               {[
-                { icon: '🔬', title: 'Soil Analysis', key: 'soil_analysis' },
-                { icon: '📊', title: 'Recommended N-P-K Ratio', key: 'recommended_npk' },
-                { icon: '🌿', title: 'Organic Fertilizers', key: 'organic_fertilizers' },
-                { icon: '💊', title: 'Commercial Fertilizers', key: 'commercial_fertilizers' },
-                { icon: '⚖️', title: 'Comparison Table', key: 'comparison_table' },
-                { icon: '📅', title: 'Application Schedule', key: 'application_schedule' },
-                { icon: '💡', title: 'Important Tips', key: 'important_tips' },
+                { icon: '🔬', title: t('Soil Analysis'), key: 'soil_analysis' },
+                { icon: '📊', title: t('Recommended N-P-K Ratio'), key: 'recommended_npk' },
+                { icon: '🌿', title: t('Organic Fertilizers'), key: 'organic_fertilizers' },
+                { icon: '💊', title: t('Commercial Fertilizers'), key: 'commercial_fertilizers' },
+                { icon: '⚖️', title: t('Comparison Table'), key: 'comparison_table' },
+                { icon: '📅', title: t('Application Schedule'), key: 'application_schedule' },
+                { icon: '💡', title: t('Important Tips'), key: 'important_tips' },
               ].map(({ icon, title, key }) => {
                 const content = result.recommendations[key];
                 if (!content) return null;
