@@ -15,13 +15,13 @@ class PesticideRecommendation(BaseModel):
     environmental_impact: str
 
 class AIRecommendation(BaseModel):
-    disease_overview: str
-    symptoms: str
-    step_by_step_treatment: str
-    organic_remedies: str
-    commercial_medicines: str
-    comparison_table: str
-    prevention_tips: str
+    disease_overview: Optional[str] = None
+    symptoms: Optional[str] = None
+    step_by_step_treatment: Optional[str] = None
+    organic_remedies: Optional[str] = None
+    commercial_medicines: Optional[str] = None
+    comparison_table: Optional[str] = None
+    prevention_tips: Optional[str] = None
 
 class DetectionResponse(BaseModel):
     prediction: DiseasePrediction
@@ -54,6 +54,7 @@ class FertilizerRecommendation(BaseModel):
 class FertilizerResponse(BaseModel):
     farm_info: FarmInfo
     recommendations: FertilizerRecommendation
+    weather_context: Optional[Dict[str, Any]] = None
 
 
 # ==========================================

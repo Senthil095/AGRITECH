@@ -2,7 +2,7 @@ import requests
 import json
 
 # Test disease risk prediction API
-url = "http://127.0.0.1:8000/predict-disease-risk"
+url = "http://127.0.0.1:8050/predict-disease-risk"
 payload = {
     "crop": "Tomato",
     "growth_stage": "vegetative",

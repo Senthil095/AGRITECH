@@ -6,7 +6,7 @@ Run this to see pest risk prediction, economic impact, and historical comparison
 import requests
 import json
 
-BASE_URL = "http://127.0.0.1:8000"
+BASE_URL = "http://127.0.0.1:8050"
 
 print("=" * 60)
 print("TESTING NEW AGRITECH API FEATURES")

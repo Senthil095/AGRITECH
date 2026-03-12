@@ -7,7 +7,7 @@ from groq import Groq
 from vector_db_service import VectorDBService
 
 # Initialize Groq client
-GROQ_API_KEY = os.getenv("GROQ_API_KEY",)
+GROQ_API_KEY = os.getenv("GROQ_API_KEY", "")
 
 # Initialize Vector DB
 try:
@@ -15,15 +15,13 @@ try:
 except Exception as e:
     print(f"Warning: Vector DB could not be initialized: {e}")
     vdb_service = None
+
 from data_enrichment import (
     create_pesticide_comparison_table,
     create_fertilizer_comparison_table,
     format_impact_level,
     format_effectiveness
 )
-
-# Initialize Groq client
-GROQ_API_KEY = os.getenv("GROQ_API_KEY",)
 
 
 # ============================================
@@ -180,12 +178,18 @@ def parse_disease_response(content: str, disease_name: str) -> dict:
     }
     
     sections = {
+        "DISEASE OVERVIEW": "disease_overview",
         "DISEASE_OVERVIEW": "disease_overview",
         "SYMPTOMS": "symptoms",
+        "STEP BY STEP TREATMENT": "step_by_step_treatment",
         "STEP_BY_STEP_TREATMENT": "step_by_step_treatment",
+        "ORGANIC REMEDIES": "organic_remedies",
         "ORGANIC_REMEDIES": "organic_remedies",
+        "COMMERCIAL MEDICINES": "commercial_medicines",
         "COMMERCIAL_MEDICINES": "commercial_medicines",
+        "COMPARISON TABLE": "comparison_table",
         "COMPARISON_TABLE": "comparison_table",
+        "PREVENTION TIPS": "prevention_tips",
         "PREVENTION_TIPS": "prevention_tips"
     }
     
@@ -193,12 +197,13 @@ def parse_disease_response(content: str, disease_name: str) -> dict:
     current_content = []
     
     for line in content.split("\n"):
-        line_upper = line.strip().upper().replace(":", "").replace("_", " ")
+        line_clean = line.strip()
+        line_upper = line_clean.upper().replace(":", "").replace("_", " ").replace("*", "").replace("═", "").strip()
         
         section_found = False
         for marker, key in sections.items():
             marker_check = marker.replace("_", " ")
-            if line_upper.startswith(marker_check) or line_upper == marker_check:
+            if marker_check in line_upper or line_upper.endswith(marker_check):
                 if current_section:
                     result[current_section] = "\n".join(current_content).strip()
                 current_section = key
@@ -513,11 +518,6 @@ NO hallucinations. NO fake products. Use actual market prices (₹27/kg for DAP,
         # ✅ Generate comparison table from REAL database values with context
         result["comparison_table"] = create_fertilizer_comparison_table(crop, soil_type, growth_stage, prefer_organic)
         
-        # Add weather context to result
-        if weather_data:
-            result["weather_aware"] = True
-            result["weather_summary"] = f"Recommendations adjusted for {weather_data.get('location', 'your area')} weather"
-        
         return result
         
     except Exception as e:
@@ -542,25 +542,35 @@ def parse_fertilizer_response(content: str, crop: str, soil_type: str, growth_st
     }
     
     sections = {
-        "SOIL_ANALYSIS": "soil_analysis",
-        "RECOMMENDED_NPK": "recommended_npk",
+        "SOIL ANALYSIS": "soil_analysis",
+        "RECOMMENDED NPK": "recommended_npk",
+        "ORGANIC FERTILIZERS": "organic_fertilizers",
         "ORGANIC_FERTILIZERS": "organic_fertilizers",
+        "COMMERCIAL FERTILIZERS": "commercial_fertilizers",
         "COMMERCIAL_FERTILIZERS": "commercial_fertilizers",
+        "COMPARISON TABLE": "comparison_table",
         "COMPARISON_TABLE": "comparison_table",
+        "APPLICATION SCHEDULE": "application_schedule",
         "APPLICATION_SCHEDULE": "application_schedule",
-        "IMPORTANT_TIPS": "important_tips"
+        "IMPORTANT TIPS": "important_tips",
+        "IMPORTANT_TIPS": "important_tips",
+        "OPTIMAL APPLICATION WINDOW": "application_schedule",
+        "WEATHER WARNINGS": "important_tips",
     }
     
     current_section = None
     current_content = []
     
     for line in content.split("\n"):
-        line_upper = line.strip().upper().replace(":", "").replace("_", " ")
+        # Strip decorative chars like ═, emojis, *, and whitespace for matching
+        line_clean = line.strip()
+        line_upper = line_clean.upper().replace(":", "").replace("_", " ").replace("*", "").replace("═", "").strip()
         
         section_found = False
         for marker, key in sections.items():
             marker_check = marker.replace("_", " ")
-            if line_upper.startswith(marker_check) or line_upper == marker_check:
+            # Check if the marker appears anywhere in the line (handles prefixed headers like "DR. ANITA DESAI - SOIL ANALYSIS")
+            if marker_check in line_upper or line_upper.endswith(marker_check):
                 if current_section:
                     result[current_section] = "\n".join(current_content).strip()
                 current_section = key
