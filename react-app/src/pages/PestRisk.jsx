@@ -34,6 +34,13 @@ export default function PestRisk() {
     if (window.reInitAnimations) window.reInitAnimations();
   }, []);
 
+  // Re-initialize animations when result changes
+  useEffect(() => {
+    if (result && window.reInitAnimations) {
+      window.reInitAnimations();
+    }
+  }, [result]);
+
   const stages = crop ? (GROWTH_STAGES[crop] || []) : [];
 
   useEffect(() => { setGrowthStage(''); }, [crop]);

@@ -14,6 +14,13 @@ export default function DiseaseDetection() {
     if (window.reInitAnimations) window.reInitAnimations();
   }, []);
 
+  // Re-initialize animations when result changes
+  useEffect(() => {
+    if (result && window.reInitAnimations) {
+      window.reInitAnimations();
+    }
+  }, [result]);
+
   const handleFileSelect = useCallback((file) => {
     if (!file || !file.type.startsWith('image/')) {
       setError('Please select a valid image file');
