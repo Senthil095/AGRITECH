@@ -3,7 +3,7 @@ venv/
 env/
 ENV/
 *.venv
-
+/.agents
 # Python
 __pycache__/
 *.py[cod]
